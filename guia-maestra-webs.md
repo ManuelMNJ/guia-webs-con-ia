@@ -1,6 +1,6 @@
 # 📘 Documento Maestro para la Creación de Sitios Web Profesionales
 
-> **Versión:** 1.0
+> **Versión:** 1.1
 > **Propósito:** Este documento es una guía viva, agnóstica de tecnología, pensada para dar a cualquier agente de IA (o a cualquier diseñador/desarrollador) el contexto necesario para construir un sitio web profesional, con identidad propia y sin aspecto de "hecho a medias con IA".
 
 ---
@@ -10,28 +10,28 @@
 *(Los enlaces funcionan en visores que soportan anclas de Markdown; si no, usa el número de parte como referencia.)*
 
 - [Resumen Ejecutivo (Versión Corta)](#resumen-ejecutivo-versión-corta)
-- [Parte 0 — Cómo usar este documento](#parte-0-cómo-usar-este-documento)
-- [Parte 1 — Principios Rectores](#parte-1-principios-rectores)
-- [Parte 2 — Anti-Vibecoding: Checklist Agresivo](#parte-2-anti-vibecoding-checklist-agresivo)
-- [Parte 3 — Análisis de Competencia](#parte-3-análisis-de-competencia)
-- [Parte 4 — Identidad y Diferenciación Visual](#parte-4-identidad-y-diferenciación-visual)
-- [Parte 5 — Arquitectura de la Información y Estructura](#parte-5-arquitectura-de-la-información-y-estructura)
-- [Parte 6 — Sistema de Diseño](#parte-6-sistema-de-diseño-agnóstico-de-herramienta)
-- [Parte 7 — Contenido y Copywriting](#parte-7-contenido-y-copywriting)
-- [Parte 8 — UX, Interacción y Microinteracciones](#parte-8-ux-interacción-y-microinteracciones)
-- [Parte 9 — Accesibilidad](#parte-9-accesibilidad)
-- [Parte 10 — Rendimiento y Optimización](#parte-10-rendimiento-y-optimización-principios-generales)
-- [Parte 11 — Seguridad](#parte-11-seguridad)
-- [Parte 12 — SEO y Metadatos](#parte-12-seo-y-metadatos)
-- [Parte 13 — Responsive / Multidispositivo](#parte-13-responsive-multidispositivo)
-- [Parte 14 — Elementos de Profesionalismo Obligatorios](#parte-14-elementos-de-profesionalismo-obligatorios)
-- [Parte 15 — Proceso de Trabajo con IA](#parte-15-proceso-de-trabajo-con-ia-cómo-pedir-cosas-paso-a-paso)
-- [Parte 16 — Checklist Final de Calidad](#parte-16-checklist-final-de-calidad)
-- [Parte 17 — Requisitos Obligatorios para Salir a Producción](#parte-17-requisitos-obligatorios-para-salir-a-producción)
-- [Parte 18 — Voz de Marca](#parte-18-voz-de-marca)
-- [Parte 19 — Analítica y Medición](#parte-19-analítica-y-medición)
-- [Parte 20 — E-commerce: Consideraciones Específicas](#parte-20-e-commerce-consideraciones-específicas)
-- [Parte 21 — Prompt Maestro para Empezar un Proyecto desde Cero](#parte-21-prompt-maestro-para-empezar-un-proyecto-desde-cero)
+- [Parte 0 — Cómo usar este documento](#parte-0--cómo-usar-este-documento)
+- [Parte 1 — Principios Rectores](#parte-1--principios-rectores)
+- [Parte 2 — Anti-Vibecoding: Checklist Agresivo](#parte-2--anti-vibecoding-checklist-agresivo)
+- [Parte 3 — Análisis de Competencia](#parte-3--análisis-de-competencia)
+- [Parte 4 — Identidad y Diferenciación Visual](#parte-4--identidad-y-diferenciación-visual)
+- [Parte 5 — Arquitectura de la Información y Estructura](#parte-5--arquitectura-de-la-información-y-estructura)
+- [Parte 6 — Sistema de Diseño](#parte-6--sistema-de-diseño-agnóstico-de-herramienta)
+- [Parte 7 — Contenido y Copywriting](#parte-7--contenido-y-copywriting)
+- [Parte 8 — UX, Interacción y Microinteracciones](#parte-8--ux-interacción-y-microinteracciones)
+- [Parte 9 — Accesibilidad](#parte-9--accesibilidad)
+- [Parte 10 — Rendimiento y Optimización](#parte-10--rendimiento-y-optimización-principios-generales)
+- [Parte 11 — Seguridad](#parte-11--seguridad)
+- [Parte 12 — SEO y Metadatos](#parte-12--seo-y-metadatos)
+- [Parte 13 — Responsive / Multidispositivo](#parte-13--responsive--multidispositivo)
+- [Parte 14 — Elementos de Profesionalismo Obligatorios](#parte-14--elementos-de-profesionalismo-obligatorios)
+- [Parte 15 — Proceso de Trabajo con IA](#parte-15--proceso-de-trabajo-con-ia-cómo-pedir-cosas-paso-a-paso)
+- [Parte 16 — Checklist Final de Calidad](#parte-16--checklist-final-de-calidad)
+- [Parte 17 — Requisitos Obligatorios para Salir a Producción](#parte-17--requisitos-obligatorios-para-salir-a-producción)
+- [Parte 18 — Voz de Marca](#parte-18--voz-de-marca)
+- [Parte 19 — Analítica y Medición](#parte-19--analítica-y-medición)
+- [Parte 20 — E-commerce: Consideraciones Específicas](#parte-20--e-commerce-consideraciones-específicas)
+- [Parte 21 — Prompt Maestro para Empezar un Proyecto desde Cero](#parte-21--prompt-maestro-para-empezar-un-proyecto-desde-cero)
 - [Anexo A — Herramientas Sugeridas: Plugins y Skills para Claude Code y Codex](#anexo-a--herramientas-sugeridas-plugins-y-skills-para-claude-code-y-codex)
 - [Anexo B — Plantillas Legales Base (España/UE)](#anexo-b--plantillas-legales-base-españaue)
 
@@ -39,7 +39,7 @@
 
 ## Resumen Ejecutivo (Versión Corta)
 
-Para cuando no se pueda pasar el documento completo como contexto: esto es lo mínimo irrenunciable, condensado de las Partes 2 y 17.
+Para cuando no se pueda pasar el documento completo como contexto: esto es lo mínimo irrenunciable, condensado de las Partes 2, 9, 11 y 17.
 
 **Nunca:**
 - Gradientes genéricos morado-azul, fondo blanco plano sin matices, colores arcoíris sin criterio.
@@ -57,13 +57,13 @@ Para cuando no se pueda pasar el documento completo como contexto: esto es lo m�
 - Accesibilidad básica (contraste AA, navegación por teclado, alt text) y pruebas cross-browser antes de publicar.
 - Formularios y accesos protegidos frente a spam, inyecciones y fuerza bruta; datos de usuario tratados con el mínimo necesario.
 
-Para el detalle completo de cada punto: ver Parte 2 (anti-vibecoding) y Parte 17 (requisitos de producción).
+Para el detalle completo de cada punto: ver Parte 2 (anti-vibecoding), Parte 9 (accesibilidad), Parte 11 (seguridad) y Parte 17 (requisitos de producción).
 
 ---
 
 ## PARTE 0 — Cómo usar este documento
 
-- Este documento es **agnóstico de tecnología**: no menciona frameworks, lenguajes ni librerías. Sirve igual para una landing en HTML puro que para una app en React, un sitio en WordPress o un e-commerce.
+- Este documento es **agnóstico de tecnología**: no menciona frameworks, lenguajes ni librerías. Sirve igual para una landing en HTML puro que para una app en React, un sitio en WordPress o un e-commerce. La única excepción deliberada es el Anexo A (herramientas para Claude Code y Codex); los nombres de tipografías o librerías que aparecen en la Parte 2 son ejemplos de patrones a evitar, no recomendaciones.
 - Está dividido en **partes independientes**. Puedes copiar una sola parte y pegarla como prompt cuando quieras que un agente de IA se enfoque solo en esa dimensión del proyecto (ej: "aplícame la PARTE 6 a este diseño").
 - Al empezar un proyecto nuevo, lo ideal es pasar el documento **completo** como contexto inicial, y luego ir dando instrucciones concretas del proyecto (rubro, público, tono de marca).
 - Este documento **no sustituye el brief del proyecto concreto** (nombre, sector, público objetivo, referencias). Es la capa de "estándares de calidad" que se aplica siempre, por encima de cualquier brief.
@@ -330,18 +330,21 @@ Pedir la **Parte 5**: mapa de páginas y objetivo de cada una.
 - [ ] ¿La navegación entre páginas es predecible?
 
 **6. Sistema de diseño**
-Pedir la **Parte 6** aplicada al proyecto: tipografía, color, espaciado, coherente con la identidad ya validada.
+Pedir la **Parte 6** aplicada al proyecto: tipografía, color, espaciado, coherente con la identidad ya validada. Definir también la **voz de marca (Parte 18)** antes de escribir textos.
 - [ ] ¿Cada decisión del sistema de diseño se puede justificar por la identidad del paso 3, y no es un default de la herramienta?
+- [ ] ¿Están definidos el tono, el trato (tú/usted) y el vocabulario propio de la marca?
 
 **7. Construcción página por página**
-Generar página por página, revisando siempre contra la **Parte 2 (anti-vibecoding)** antes de dar cada una por buena.
+Generar página por página, revisando siempre contra la **Parte 2 (anti-vibecoding)** antes de dar cada una por buena. Si hay venta online, aplicar también la **Parte 20 (e-commerce)**.
 - [ ] ¿Cada página pasa la pregunta "¿podría ser de cualquier otra empresa?" con un NO?
 - [ ] ¿El copy de cada página es específico del proyecto, sin relleno genérico?
 
-**8. Accesibilidad, rendimiento y SEO**
-Pasada de las Partes 9, 10, 11 y 12 (accesibilidad, rendimiento, seguridad y SEO) sobre el resultado ya construido.
+**8. Accesibilidad, rendimiento, seguridad, SEO y analítica**
+Pasada de las Partes 9, 10, 11, 12 y 19 (accesibilidad, rendimiento, seguridad, SEO y analítica) sobre el resultado ya construido.
 - [ ] ¿Contraste y navegación por teclado comprobados?
+- [ ] ¿Formularios y accesos protegidos frente a spam, inyecciones y fuerza bruta?
 - [ ] ¿Metadatos (título, descripción) definidos en todas las páginas?
+- [ ] ¿Está definido y medible el evento de éxito de cada página?
 
 **9. Revisión final**
 Revisión completa con el **Checklist de Calidad (Parte 16)** y los **Requisitos de Producción (Parte 17)**.
@@ -362,6 +365,12 @@ Antes de dar un proyecto por terminado, repasar:
 - [ ] ¿Tiene todos los elementos de profesionalismo (Parte 14)?
 - [ ] ¿Los estados límite (vacío, error, carga) están diseñados, no improvisados?
 - [ ] ¿SEO básico cubierto en todas las páginas?
+- [ ] ¿Formularios y accesos protegidos (Parte 11)?
+- [ ] ¿La voz de marca es la misma en errores, confirmaciones y emails automáticos (Parte 18)?
+- [ ] ¿Los eventos de conversión se pueden medir desde el primer día (Parte 19)?
+- [ ] ¿Cumple todos los requisitos obligatorios de producción (Parte 17)?
+
+---
 
 ## PARTE 17 — Requisitos Obligatorios para Salir a Producción
 
@@ -424,15 +433,15 @@ Esta parte solo aplica cuando el proyecto incluye venta online. El resto del doc
 
 Esta sección está pensada para copiarse y pegarse tal cual (rellenando los corchetes) al iniciar un proyecto nuevo con cualquier agente de IA, **justo después de pasarle el documento completo**. Su objetivo es dar el contexto mínimo imprescindible sin caer en respuestas genéricas: si algo no está definido, el propio prompt le pide al agente que pregunte en vez de inventar por defecto.
 
-### 16.1 — Prompt Maestro Completo (recomendado para empezar cualquier proyecto)
+### 21.1 — Prompt Maestro Completo (recomendado para empezar cualquier proyecto)
 
 ```
 Vas a ayudarme a diseñar y construir un sitio web profesional desde cero.
 
 Antes de generar cualquier diseño, contenido o código, sigue estrictamente el
 documento maestro que te he compartido justo antes de este mensaje (todas
-sus partes): principios rectores, checklist anti-vibecoding, identidad y
-diferenciación, arquitectura de información, sistema de diseño, contenido,
+sus partes): principios rectores, checklist anti-vibecoding, análisis de
+competencia, identidad y diferenciación, arquitectura de información, sistema de diseño, contenido,
 UX, accesibilidad, rendimiento, seguridad, SEO, responsive, elementos de
 profesionalismo obligatorios, requisitos mínimos de producción, voz de
 marca, analítica y (si aplica) e-commerce. Ese documento tiene prioridad
@@ -517,7 +526,7 @@ justificarse por la identidad de ESTA marca en concreto, nunca por ser
 "lo normal" o "lo que se lleva".
 ```
 
-### 16.2 — Versión Reducida (para arranques rápidos o proyectos pequeños)
+### 21.2 — Versión Reducida (para arranques rápidos o proyectos pequeños)
 
 ```
 Vas a diseñar un sitio web profesional desde cero, siguiendo estrictamente
@@ -717,7 +726,7 @@ del usuario al navegar por este sitio web, con distintas finalidades.
 Al acceder al sitio, se muestra un banner que permite aceptar,
 rechazar o configurar las cookies no esenciales, conforme al artículo
 22.2 de la LSSI-CE y el RGPD. El sitio no instala cookies no esenciales
-hasta que el usuario presta su consentimiento (ver también Parte 13
+hasta que el usuario presta su consentimiento (ver también Parte 14
 del documento base: banner de cookies funcional).
 
 4. CÓMO GESTIONAR O DESACTIVAR LAS COOKIES
@@ -786,6 +795,11 @@ protección de consumidores y usuarios.
 
 ---
 
+## Historial de cambios
+
+- **1.1** (2026-10-03): corregidas las anclas del índice para GitHub, la numeración de la Parte 21 (21.1 y 21.2) y la referencia al banner de cookies del Anexo B3 (Parte 14). Ampliados el proceso de la Parte 15 y el checklist de la Parte 16 para cubrir seguridad, voz de marca, analítica y e-commerce.
+- **1.0**: versión inicial.
+
+---
+
 *Documento en evolución — próximas revisiones a definir según lo que vayamos afinando juntos.*
-
-
