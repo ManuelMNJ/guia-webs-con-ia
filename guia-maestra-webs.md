@@ -1,0 +1,791 @@
+# 📘 Documento Maestro para la Creación de Sitios Web Profesionales
+
+> **Versión:** 1.0
+> **Propósito:** Este documento es una guía viva, agnóstica de tecnología, pensada para dar a cualquier agente de IA (o a cualquier diseñador/desarrollador) el contexto necesario para construir un sitio web profesional, con identidad propia y sin aspecto de "hecho a medias con IA".
+
+---
+
+## Índice
+
+*(Los enlaces funcionan en visores que soportan anclas de Markdown; si no, usa el número de parte como referencia.)*
+
+- [Resumen Ejecutivo (Versión Corta)](#resumen-ejecutivo-versión-corta)
+- [Parte 0 — Cómo usar este documento](#parte-0-cómo-usar-este-documento)
+- [Parte 1 — Principios Rectores](#parte-1-principios-rectores)
+- [Parte 2 — Anti-Vibecoding: Checklist Agresivo](#parte-2-anti-vibecoding-checklist-agresivo)
+- [Parte 3 — Análisis de Competencia](#parte-3-análisis-de-competencia)
+- [Parte 4 — Identidad y Diferenciación Visual](#parte-4-identidad-y-diferenciación-visual)
+- [Parte 5 — Arquitectura de la Información y Estructura](#parte-5-arquitectura-de-la-información-y-estructura)
+- [Parte 6 — Sistema de Diseño](#parte-6-sistema-de-diseño-agnóstico-de-herramienta)
+- [Parte 7 — Contenido y Copywriting](#parte-7-contenido-y-copywriting)
+- [Parte 8 — UX, Interacción y Microinteracciones](#parte-8-ux-interacción-y-microinteracciones)
+- [Parte 9 — Accesibilidad](#parte-9-accesibilidad)
+- [Parte 10 — Rendimiento y Optimización](#parte-10-rendimiento-y-optimización-principios-generales)
+- [Parte 11 — Seguridad](#parte-11-seguridad)
+- [Parte 12 — SEO y Metadatos](#parte-12-seo-y-metadatos)
+- [Parte 13 — Responsive / Multidispositivo](#parte-13-responsive-multidispositivo)
+- [Parte 14 — Elementos de Profesionalismo Obligatorios](#parte-14-elementos-de-profesionalismo-obligatorios)
+- [Parte 15 — Proceso de Trabajo con IA](#parte-15-proceso-de-trabajo-con-ia-cómo-pedir-cosas-paso-a-paso)
+- [Parte 16 — Checklist Final de Calidad](#parte-16-checklist-final-de-calidad)
+- [Parte 17 — Requisitos Obligatorios para Salir a Producción](#parte-17-requisitos-obligatorios-para-salir-a-producción)
+- [Parte 18 — Voz de Marca](#parte-18-voz-de-marca)
+- [Parte 19 — Analítica y Medición](#parte-19-analítica-y-medición)
+- [Parte 20 — E-commerce: Consideraciones Específicas](#parte-20-e-commerce-consideraciones-específicas)
+- [Parte 21 — Prompt Maestro para Empezar un Proyecto desde Cero](#parte-21-prompt-maestro-para-empezar-un-proyecto-desde-cero)
+- [Anexo A — Herramientas Sugeridas: Plugins y Skills para Claude Code y Codex](#anexo-a--herramientas-sugeridas-plugins-y-skills-para-claude-code-y-codex)
+- [Anexo B — Plantillas Legales Base (España/UE)](#anexo-b--plantillas-legales-base-españaue)
+
+---
+
+## Resumen Ejecutivo (Versión Corta)
+
+Para cuando no se pueda pasar el documento completo como contexto: esto es lo mínimo irrenunciable, condensado de las Partes 2 y 17.
+
+**Nunca:**
+- Gradientes genéricos morado-azul, fondo blanco plano sin matices, colores arcoíris sin criterio.
+- Iconos de librería genérica sin criterio, drop shadows o glassmorphism de moda sin razón de marca.
+- Tarjetas idénticas en grid de 3, bento grids por defecto, franjas decorativas sin función real.
+- Tipografías "de moda de IA" (Inter, Geist, Space Grotesk) usadas sin ninguna decisión de identidad.
+- Copy de relleno genérico, em dashes en exceso, la muletilla "no es X, es Y", testimonios inventados.
+
+**Siempre:**
+- Un elemento visual de identidad propio y reconocible, derivado de la personalidad de marca.
+- Un sistema de diseño coherente (tipografía, color, espaciado), nunca el default de la herramienta.
+- HTTPS, cero enlaces rotos, formularios probados de extremo a extremo, cero placeholders en producción.
+- 404 personalizada, robots.txt/sitemap correctos, metadatos completos en todas las páginas.
+- Datos de contacto y legales consistentes en todo el sitio.
+- Accesibilidad básica (contraste AA, navegación por teclado, alt text) y pruebas cross-browser antes de publicar.
+- Formularios y accesos protegidos frente a spam, inyecciones y fuerza bruta; datos de usuario tratados con el mínimo necesario.
+
+Para el detalle completo de cada punto: ver Parte 2 (anti-vibecoding) y Parte 17 (requisitos de producción).
+
+---
+
+## PARTE 0 — Cómo usar este documento
+
+- Este documento es **agnóstico de tecnología**: no menciona frameworks, lenguajes ni librerías. Sirve igual para una landing en HTML puro que para una app en React, un sitio en WordPress o un e-commerce.
+- Está dividido en **partes independientes**. Puedes copiar una sola parte y pegarla como prompt cuando quieras que un agente de IA se enfoque solo en esa dimensión del proyecto (ej: "aplícame la PARTE 6 a este diseño").
+- Al empezar un proyecto nuevo, lo ideal es pasar el documento **completo** como contexto inicial, y luego ir dando instrucciones concretas del proyecto (rubro, público, tono de marca).
+- Este documento **no sustituye el brief del proyecto concreto** (nombre, sector, público objetivo, referencias). Es la capa de "estándares de calidad" que se aplica siempre, por encima de cualquier brief.
+- Iremos añadiendo, corrigiendo y afinando secciones con el tiempo. Cuando algo no funcione en la práctica, se ajusta aquí.
+
+---
+
+## PARTE 1 — Principios Rectores
+
+Estos son los principios que gobiernan cualquier decisión de diseño o desarrollo en el proyecto:
+
+1. **Identidad antes que plantilla.** Ninguna decisión de diseño se toma "porque es lo normal" o "porque es lo que trae por defecto la herramienta". Todo debe poder justificarse en función de la marca y el usuario.
+2. **Menos, pero mejor.** Se prioriza la claridad y la reducción de ruido visual e informativo frente a "meter más cosas".
+3. **Coherencia sistemática.** Todo el sitio se rige por un sistema (de color, tipografía, espaciado, tono) definido una vez y aplicado sin excepciones injustificadas.
+4. **El usuario primero.** Cada página tiene un objetivo claro para quien la visita (informarse, comprar, contactar, confiar). El diseño se subordina a ese objetivo.
+5. **Terminado de verdad, no "aparentemente terminado".** Se cubren los casos límite: estados vacíos, errores, pantallas de carga, contenido largo/corto, distintos dispositivos. Un sitio profesional no se rompe cuando alguien se sale del camino esperado.
+6. **Rendimiento y accesibilidad no son opcionales.** Son parte de la definición de "terminado", no un extra de última hora.
+
+---
+
+## PARTE 2 — Anti-Vibecoding: Checklist Agresivo
+
+Este es uno de los focos más importantes del documento. "Vibecoding" aquí se refiere a esa sensación de sitio genérico, montado rápido con IA, que cualquiera reconoce a simple vista. Hay que perseguir activamente y eliminar estos patrones:
+
+### 🚩 Señales delatoras a evitar SIEMPRE
+
+**Visuales / diseño:**
+- **Gradientes genéricos** (típicamente morado-azul) como fondo de hero o recurso decorativo por defecto, sin ninguna razón de marca.
+- **Fondo blanco puro (#FFFFFF) plano**, sin matices ni ningún tono propio de marca — el "lienzo en blanco" que no dice nada.
+- **Colores arcoíris / multicolor sin criterio**: cada icono, tarjeta o sección de un color distinto solo "para dar variedad", sin lógica de sistema de color.
+- **Iconos de librerías genéricas de moda usados sin criterio** (ej: sets tipo Lucide u otros equivalentes), todos del mismo estilo, colocados como relleno visual sin aportar significado ni personalidad.
+- **Drop shadows / sombras suaves flotantes en todo** (esa estética "SaaS genérico" de los últimos años) aplicadas por defecto, sin razón compositiva.
+- **Liquid glass / glassmorphism** aplicado como efecto de moda porque "queda moderno", sin que aporte nada a la identidad del proyecto.
+- **Tarjetas (cards) idénticas en grid de 3**, todas con: icono arriba, título centrado, párrafo corto, sin ninguna variación ni jerarquía.
+- **Bento grid usado como estructura por defecto** cuando el contenido no pide realmente ese tipo de composición modular — se ha convertido en el nuevo "grid de 3 tarjetas".
+- **Franjas o bandas de color decorativas** (arriba, en medio de secciones) sin ninguna función real, solo puestas "para que se vea diseñado".
+- **Ventana de terminal/código como elemento decorativo**, usada como cliché visual de "producto tech" incluso cuando el proyecto no tiene nada que ver con desarrollo.
+- **Tipografía "de moda de la IA"** (ej: Inter, Geist, Space Grotesk) usada por defecto sin ninguna decisión de identidad detrás — es reconocible precisamente porque la usa todo el mundo por igual.
+- **Simetría perfecta y centrado absoluto en todo**, sin ningún punto de tensión o asimetría intencional.
+- **Secciones inconexas apiladas verticalmente**, sin ningún hilo narrativo entre ellas (parece un checklist de secciones "obligatorias" pegadas una tras otra).
+- **Paleta de color "segura" por defecto**: azul corporativo + gris + blanco, sin ningún color que la marca pueda reclamar como propio.
+- **Micro-interacciones inexistentes o genéricas** (todo estático, o el típico hover que solo cambia opacidad).
+- **Imágenes de stock reconocibles** (gente sonriendo en oficina, apretones de manos, "diversidad de stock").
+- **Emojis usados como iconos** en interfaces "serias" (✅ 🚀 💡 en títulos o bullets).
+
+**Copywriting / contenido:**
+- **Copy de relleno tipo IA**: frases como "Soluciones innovadoras para un mundo en constante cambio" o "Llevamos tu negocio al siguiente nivel", sin ninguna especificidad real.
+- **Em dashes (—) usados de forma masiva** en el texto: es uno de los delatores más claros de copy generado por IA y no revisado por una persona.
+- **La estructura retórica "No es X, es Y"** repetida como recurso de escritura — reconocible al instante como muletilla de texto generado por IA.
+- **Testimonios o reseñas falsas/inventadas**: nombres genéricos, cargos vagos, fotos de stock, citas que suenan a marketing y no a una persona real. Si no hay testimonios reales todavía, es mejor no inventarlos.
+- **Botones y CTAs sin jerarquía**: todo del mismo color/tamaño, sin distinguir acción primaria de secundaria.
+
+### ✅ Contramedidas obligatorias
+
+- Definir **al menos un elemento visual "de firma"** propio del proyecto (una forma, un patrón, un tratamiento tipográfico, una manera concreta de tratar las imágenes) que no se vea en cualquier otro sitio.
+- Introducir **asimetría deliberada** en al menos algunas secciones: composiciones no centradas, tamaños desiguales, ritmo visual variable.
+- Variar la estructura de sección en sección: no repetir siempre el mismo patrón "título + texto + imagen".
+- Cada bloque de texto debe decir algo **concreto y verificable** del proyecto real, nunca relleno genérico.
+- La paleta de color debe incluir **al menos un color o combinación que sea reconocible y propio** de la marca, no solo "azul confianza".
+- Revisar todo el copy final buscando específicamente em dashes en exceso, la muletilla "no es X, es Y" y cualquier testimonio o dato que no sea 100% real y verificable. Si aparecen, reescribir a mano.
+- Revisar el resultado final con la pregunta: *"¿Podría esta pantalla pertenecer a cualquier otra empresa con solo cambiar el logo?"* Si la respuesta es sí, no está terminado.
+
+---
+
+## PARTE 3 — Análisis de Competencia
+
+Paso previo a definir la identidad (Parte 4). El objetivo no es copiar a la competencia, sino asegurarse de que la identidad que se defina después no termine pareciéndose, sin querer, al "uniforme visual" de todo el sector.
+
+- Identificar 2-3 competidores directos y reales del proyecto (no genéricos ni inventados).
+- Revisar sus webs con foco en: paleta de color, tipografía, tono de voz, estructura de páginas y promesa principal.
+- Detectar qué patrones se repiten entre ellos: eso es el "código visual" del sector. A partir de ahí, decidir conscientemente si el proyecto quiere sumarse a ese código o diferenciarse de él — pero como decisión deliberada, no por defecto.
+- Anotar qué hace bien cada competidor (para no descartarlo por sistema) y qué hace de forma genérica o floja (para no repetirlo).
+- El resultado de este análisis alimenta directamente los "referentes que sí y que no" de la Parte 4.
+
+---
+
+## PARTE 4 — Identidad y Diferenciación Visual
+
+Antes de diseñar nada, se debe definir (o preguntar al usuario si falta):
+
+- **Personalidad de marca** en 3-5 adjetivos (ej: "seria, cercana, artesanal" vs "audaz, técnica, minimalista"). Esto condiciona TODO lo demás.
+- **Referentes que sí y referentes que no**: qué sitios admira el cliente/proyecto y cuáles quiere evitar parecerse (apoyarse en el análisis de competencia de la Parte 3).
+- **Un concepto visual rector**: una idea que se repite y ata visualmente el sitio (puede ser una forma geométrica, un tratamiento de color, una metáfora visual del sector).
+
+A partir de ahí se define el sistema de diseño (Parte 6), pero siempre derivado de esta identidad, nunca al revés.
+
+---
+
+## PARTE 5 — Arquitectura de la Información y Estructura
+
+- Definir el **mapa de páginas/secciones** antes de diseñar: qué existe, por qué existe, y qué acción se espera del usuario en cada una.
+- Cada página tiene **un objetivo principal único** (no competir con 3 CTAs igual de importantes).
+- Jerarquía de contenido clara: lo más importante para el usuario va primero, no lo más importante para la empresa.
+- Navegación simple y predecible: el usuario nunca debe preguntarse "¿dónde estoy?" o "¿cómo vuelvo?".
+- **Migas de pan (breadcrumbs)** en cualquier sitio con más de un nivel de profundidad (categorías, blog, catálogo): ayudan a orientarse y refuerzan la estructura para buscadores.
+- Longitud de página coherente con la intención (una landing de conversión no necesita el mismo scroll que un blog).
+
+---
+
+## PARTE 6 — Sistema de Diseño (agnóstico de herramienta)
+
+### Tipografía
+- Máximo 2 familias tipográficas (a veces 1 con varios pesos es suficiente).
+- Escala tipográfica definida (tamaños con relación matemática clara, no valores aleatorios).
+- Elegida por personalidad, no por default: ¿la marca es seria, juguetona, técnica, artesanal?
+
+### Color
+- Paleta con: 1 color primario, 1-2 secundarios, neutros para texto/fondo, y colores de estado (éxito/error/aviso).
+- Contraste suficiente para legibilidad (ver Parte 9, Accesibilidad).
+- Uso consistente: el color primario siempre significa lo mismo (acción, marca) en todo el sitio.
+
+### Espaciado y ritmo
+- Sistema de espaciado consistente (una escala, no valores sueltos).
+- Suficiente aire/whitespace: el contenido respira, no se amontona.
+- Ritmo vertical consistente entre secciones.
+
+### Imágenes e iconografía
+- Estilo visual único y consistente en todas las imágenes (tratamiento, filtro, recorte).
+- Evitar stock genérico reconocible; preferir fotografía real, ilustración a medida, o tratamiento distintivo de stock.
+- Iconos de un único set coherente en estilo (trazo, grosor, ángulos), usados con propósito, no como relleno.
+
+### Componentes visuales
+- Botones, tarjetas y formularios con estados definidos: normal, hover, activo, deshabilitado, foco, error.
+- Sombras, bordes y radios de esquina consistentes en todo el sitio (un sistema, no decisiones sueltas).
+
+---
+
+## PARTE 7 — Contenido y Copywriting
+
+- Cada titular debe comunicar un beneficio o hecho concreto, no una afirmación vacía.
+- Tono de voz definido y consistente (formal/informal, técnico/cercano) en todos los textos (ver Parte 18 para el desarrollo completo de la voz de marca).
+- Evitar relleno genérico de IA (ver Parte 2). Todo texto debe poder defenderse con la pregunta: *"¿esto es específico de este proyecto o podría estar en cualquier web?"*
+- CTAs específicos y orientados a la acción real ("Reservar una llamada", no solo "Empezar").
+- Longitud de texto adaptada al canal: escaneable en web, sin párrafos densos innecesarios.
+- **Sección de FAQs**: resuelve objeciones y dudas frecuentes antes de que el usuario tenga que preguntar, y además ayuda al SEO.
+- **Casos de estudio o ejemplos de resultados reales** cuando el proyecto lo permita: son mucho más persuasivos que las afirmaciones genéricas de la Parte 2.
+
+---
+
+## PARTE 8 — UX, Interacción y Microinteracciones
+
+- Feedback visual ante cada acción del usuario (clic, envío de formulario, carga).
+- **La acción principal (CTA) debe ser visible antes de hacer scroll** en las páginas de conversión: el usuario no debería tener que buscarla.
+- **CTA fijo/sticky en móvil** cuando la conversión es un objetivo central de la página, para que la acción esté siempre a un toque de distancia mientras se hace scroll.
+- Microinteracciones con propósito: guían la atención o confirman una acción, no son decoración gratuita.
+- Estados de carga, vacío y error diseñados explícitamente (nunca dejarlos "en blanco" o por defecto del navegador).
+- Formularios: validación clara, mensajes de error específicos y útiles, no genéricos.
+- Recorrido de usuario sin fricciones ni callejones sin salida (todo enlace lleva a algo, todo botón hace algo).
+
+---
+
+## PARTE 9 — Accesibilidad
+
+- Contraste de color conforme a estándares (mínimo AA de WCAG) en texto y elementos interactivos.
+- Todo elemento interactivo navegable y operable por teclado.
+- Textos alternativos descriptivos en imágenes con significado.
+- Estructura semántica clara (jerarquía de encabezados lógica, no elegida por tamaño visual).
+- Tamaños de texto y áreas táctiles suficientes, especialmente en móvil.
+- El sitio debe seguir siendo usable con zoom ampliado y con lector de pantalla en sus flujos principales.
+- **Respetar `prefers-reduced-motion`** (o el mecanismo equivalente): los usuarios sensibles al movimiento deben poder navegar sin animaciones agresivas ni parallax forzoso.
+- **Si el proyecto incluye modo oscuro**, debe cumplir los mismos estándares de contraste y mantener la identidad de marca — no es solo "invertir colores".
+
+---
+
+## PARTE 10 — Rendimiento y Optimización (principios generales)
+
+- Los recursos (imágenes, fuentes, scripts) deben cargarse de forma optimizada para el peso final, sin bloquear la visualización del contenido principal.
+- Priorizar que el contenido visible al entrar se muestre lo antes posible.
+- Evitar recursos innecesarios que no aporten valor real a la experiencia.
+- Diseñar pensando en conexiones no siempre óptimas (no asumir banda ancha ilimitada).
+- Las animaciones e interacciones no deben degradar la fluidez percibida del sitio.
+
+---
+
+## PARTE 11 — Seguridad
+
+Principios generales de seguridad aplicables a cualquier proyecto, sea cual sea la tecnología. Esta parte no detalla cómo mitigar cada riesgo a nivel técnico (eso depende de la implementación concreta), sino qué debe tenerse en cuenta siempre al diseñar y construir el sitio.
+
+- **Protección de datos en formularios**: cualquier dato que el usuario introduzca (contacto, login, pagos) debe transmitirse y almacenarse de forma segura, y solo debe pedirse la información realmente necesaria.
+- **Riesgos de inyección** (de código, de comandos, de contenido malicioso): cualquier campo de entrada del usuario es una superficie de ataque potencial y debe tratarse con desconfianza por defecto, nunca asumiendo que el contenido introducido es seguro tal cual.
+- **Protección frente a spam y bots** en formularios públicos (contacto, comentarios, registro): sin ninguna medida, es habitual que un sitio recién publicado empiece a recibir spam automatizado en cuestión de días.
+- **Protección frente a fuerza bruta** en cualquier punto de acceso con autenticación (login, áreas privadas, paneles de administración): limitar los intentos repetidos de acceso es un mínimo, no un extra.
+- **Gestión de sesiones y accesos**: si el sitio tiene login o áreas privadas, el acceso debe estar realmente restringido y verificado, no solo oculto de la navegación pública.
+- **Mantenimiento y actualización**: cualquier componente, librería o plugin usado en el proyecto es una puerta de entrada potencial si queda desactualizado; debe preverse revisión periódica, no un "se instala y se olvida".
+- **Principio de mínima exposición**: no dejar visible ni accesible públicamente información sensible (rutas internas, mensajes de error con detalle técnico, datos de configuración).
+- Esto se suma a lo ya exigido en la Parte 17 (Producción): HTTPS, ausencia de errores técnicos visibles y posibilidad real de revertir cambios.
+
+---
+
+## PARTE 12 — SEO y Metadatos
+
+- Cada página con título y descripción únicos y descriptivos (no genéricos ni duplicados entre páginas).
+- Jerarquía de encabezados coherente con el contenido real (un único H1 por página, con sentido).
+- URLs legibles y descriptivas.
+- Imágenes con texto alternativo relevante (beneficia SEO y accesibilidad a la vez).
+- Metadatos para compartir en redes (vista previa con imagen, título y descripción propios).
+- **Enlaces internos** entre páginas y contenidos relacionados: ayudan a la navegación y a que los buscadores entiendan la relación entre páginas.
+- **Archivo robots.txt y sitemap** configurados correctamente, indicando qué debe rastrearse e indexarse.
+- **Datos estructurados (schema markup)** relevantes para el tipo de negocio (ej: esquema de negocio local con dirección, horario y contacto, si aplica), para mejorar cómo aparece en resultados de búsqueda.
+- Estructura pensada para que buscadores entiendan de qué trata cada página sin ambigüedad.
+
+---
+
+## PARTE 13 — Responsive / Multidispositivo
+
+- Diseño pensado desde el contenido y la jerarquía, no solo "encoger" el diseño de escritorio.
+- Puntos de ruptura definidos según el contenido, no valores arbitrarios copiados.
+- Elementos táctiles con tamaño adecuado en móvil (nada de precisión de ratón exigida en touch).
+- Verificar que ningún elemento se corte, solape o quede inaccesible en ningún tamaño intermedio, no solo en los extremos.
+- El "acabado" visual y la identidad de marca se mantienen igual de cuidados en móvil que en escritorio (no es una versión de segunda categoría).
+
+---
+
+## PARTE 14 — Elementos de Profesionalismo Obligatorios
+
+Un sitio no está "completo" profesionalmente si le falta alguno de estos elementos (adaptar según tipo de proyecto):
+
+- **Footer completo**: enlaces legales, datos de contacto, navegación secundaria, redes sociales si aplica.
+- **Páginas legales**: aviso legal, política de privacidad, cookies (si recoge datos) — al menos como estructura base a rellenar.
+- **Términos y condiciones de uso**, además del aviso legal y la política de privacidad, cuando el proyecto implica registro, compra o prestación de un servicio.
+- **Banner de cookies funcional**, no solo decorativo: debe permitir aceptar/rechazar de forma clara (no ocultar el rechazo detrás de varios clics), y bloquear cookies no esenciales hasta que haya consentimiento.
+- **Recordatorio de cumplimiento normativo según la región del proyecto** (ej: RGPD en la UE, u otras normativas locales de protección de datos): no es necesario resolver el detalle legal en el propio diseño, pero sí dejar la estructura preparada (textos legales, consentimiento, gestión de datos de formularios) para que un profesional legal pueda revisarlo sin partir de cero. Ver Anexo B para plantillas base de partida.
+- **Página o sección de contacto** clara y con múltiples vías si es posible.
+- **Página de error 404 diseñada** (no la del servidor por defecto), con salida clara hacia el sitio.
+- **Favicon y metadatos de marca** (imagen al compartir el enlace, título de pestaña coherente).
+- **Consistencia de marca en todos los puntos de contacto**: emails automáticos, mensajes de confirmación, etc., si el proyecto los incluye.
+- **Formulario(s) de contacto/conversión funcionales y con confirmación clara** de envío.
+- **Página de agradecimiento tras conversión** (envío de formulario, compra, suscripción): confirma que la acción se ha completado y aprovecha para guiar al siguiente paso.
+- **Compromiso de tiempo de respuesta** en contacto/soporte (ej: "respondemos en menos de 24h"): reduce la incertidumbre del usuario.
+- **Mapa e indicaciones de cómo llegar**, si el proyecto tiene ubicación física relevante para el usuario.
+- **Reseñas o testimonios reales**, verificables, nunca inventados (ver Parte 2) — si aún no existen, mejor omitir la sección que rellenarla con contenido falso.
+- **Foto(s) del equipo o de las personas reales detrás del proyecto**, cuando aporte confianza (especialmente en negocios de servicios).
+- **Coherencia entre lo prometido y lo entregado**: si se menciona una sección, debe existir y estar terminada (nada de "próximamente" en secciones clave).
+
+---
+
+## PARTE 15 — Proceso de Trabajo con IA (cómo pedir cosas paso a paso)
+
+Sugerencia de flujo para ir construyendo un proyecto usando este documento como base. Cada paso incluye un mini-checklist: no se avanza al siguiente paso hasta poder marcar todos sus puntos, para detectar fallos pronto en vez de al final.
+
+**1. Contexto inicial**
+Pegar el documento completo + brief del proyecto concreto (sector, público, personalidad de marca, referencias), idealmente con el Prompt Maestro de la Parte 21.
+- [ ] ¿El agente tiene el documento completo, no solo un resumen?
+- [ ] ¿El brief cubre sector, público objetivo y objetivo principal del sitio?
+
+**2. Análisis de competencia**
+Pedir la **Parte 3**: identificar competidores reales y detectar el "código visual" del sector.
+- [ ] ¿Hay 2-3 competidores reales identificados (no genéricos)?
+- [ ] ¿Se detectaron los patrones que se repiten entre ellos?
+
+**3. Identidad y concepto visual**
+Pedir la **Parte 1 + Parte 4**: que el agente proponga la identidad y concepto visual antes de generar nada, apoyándose en el análisis de competencia del paso anterior.
+- [ ] ¿Hay 3-5 adjetivos de personalidad definidos?
+- [ ] ¿Hay un elemento visual "de firma" propuesto, distinto de los competidores analizados?
+- [ ] ¿Cada decisión viene justificada, no elegida "porque sí"?
+
+**4. Validación de identidad**
+Validar con el cliente/usuario antes de avanzar a diseño detallado. No seguir sin este visto bueno.
+- [ ] ¿La identidad propuesta se ha aprobado explícitamente antes de continuar?
+
+**5. Arquitectura de páginas**
+Pedir la **Parte 5**: mapa de páginas y objetivo de cada una.
+- [ ] ¿Cada página tiene un único objetivo principal claro?
+- [ ] ¿La navegación entre páginas es predecible?
+
+**6. Sistema de diseño**
+Pedir la **Parte 6** aplicada al proyecto: tipografía, color, espaciado, coherente con la identidad ya validada.
+- [ ] ¿Cada decisión del sistema de diseño se puede justificar por la identidad del paso 3, y no es un default de la herramienta?
+
+**7. Construcción página por página**
+Generar página por página, revisando siempre contra la **Parte 2 (anti-vibecoding)** antes de dar cada una por buena.
+- [ ] ¿Cada página pasa la pregunta "¿podría ser de cualquier otra empresa?" con un NO?
+- [ ] ¿El copy de cada página es específico del proyecto, sin relleno genérico?
+
+**8. Accesibilidad, rendimiento y SEO**
+Pasada de las Partes 9, 10, 11 y 12 (accesibilidad, rendimiento, seguridad y SEO) sobre el resultado ya construido.
+- [ ] ¿Contraste y navegación por teclado comprobados?
+- [ ] ¿Metadatos (título, descripción) definidos en todas las páginas?
+
+**9. Revisión final**
+Revisión completa con el **Checklist de Calidad (Parte 16)** y los **Requisitos de Producción (Parte 17)**.
+
+---
+
+## PARTE 16 — Checklist Final de Calidad
+
+Antes de dar un proyecto por terminado, repasar:
+
+- [ ] ¿Tiene un elemento visual de identidad propio, reconocible?
+- [ ] ¿Pasaría la pregunta "¿podría ser de cualquier otra empresa?" con un NO rotundo?
+- [ ] ¿Todos los textos son específicos del proyecto, sin relleno genérico?
+- [ ] ¿Hay jerarquía clara de acciones (CTA primario vs secundario)?
+- [ ] ¿Se ve y funciona bien en móvil, tablet y escritorio?
+- [ ] ¿Cumple contraste y accesibilidad básica?
+- [ ] ¿Carga rápido y sin bloqueos visuales?
+- [ ] ¿Tiene todos los elementos de profesionalismo (Parte 14)?
+- [ ] ¿Los estados límite (vacío, error, carga) están diseñados, no improvisados?
+- [ ] ¿SEO básico cubierto en todas las páginas?
+
+## PARTE 17 — Requisitos Obligatorios para Salir a Producción
+
+A diferencia del resto del documento (que en su mayoría implica decisiones de diseño/identidad), esto son **mínimos no negociables**. Da igual el tipo de proyecto, el estilo o la identidad elegida: sin esto, el sitio no está listo para publicarse.
+
+- **Conexión segura (HTTPS)** en todo el sitio, sin excepción y sin contenido mixto (recursos servidos de forma insegura).
+- **Ningún enlace roto** ni página inacabada, vacía o "en construcción" accesible públicamente.
+- **Todos los formularios probados de extremo a extremo**: se envían correctamente, llegan a destino y el usuario recibe una confirmación real.
+- **Cero contenido de relleno/placeholder** en producción (Lorem ipsum, "texto de ejemplo", imágenes de marcador, datos ficticios de prueba).
+- **Pruebas realizadas en los principales navegadores y tamaños de pantalla** antes de publicar, no solo verificado en el entorno de desarrollo.
+- **Página 404 personalizada** activa, sustituyendo a la página de error por defecto del servidor.
+- **robots.txt y sitemap presentes y correctos**, comprobando específicamente que no se esté bloqueando por error contenido que debería indexarse (o indexando lo que no debería).
+- **Favicon y metadatos básicos** (título, descripción, imagen para compartir) presentes y correctos en todas las páginas, no solo en la home.
+- **Datos de contacto y legales idénticos en todos los lugares donde aparecen** (footer, página de contacto, perfiles externos): cualquier inconsistencia (teléfono, horario, dirección) transmite falta de profesionalismo.
+- **Sin errores visibles** en consola ni fallos técnicos detectables por un usuario o un buscador.
+- **Posibilidad real de revertir a un estado anterior** antes de publicar cambios importantes (copia de seguridad o equivalente).
+
+---
+
+## PARTE 18 — Voz de Marca
+
+La voz de marca es el "cómo se habla", no el "qué se dice" (eso lo cubre la Parte 7). Debe definirse una vez y aplicarse en cualquier punto del proyecto donde haya texto, no solo en las páginas principales.
+
+- Definir el tono en un eje claro (ej: formal ↔ cercano, serio ↔ divertido, técnico ↔ accesible) y situar dónde se posiciona el proyecto.
+- Vocabulario propio: palabras o expresiones que la marca sí usa, y palabras que evita deliberadamente.
+- Persona gramatical y trato consistente (tú/usted, primera persona del plural, etc.) en todo el sitio.
+- La voz de marca se extiende más allá de las páginas principales: mensajes de error, confirmaciones, emails automáticos, notificaciones y textos de formularios deben sonar a la misma marca, no a "texto de sistema" genérico.
+- Un mensaje de error robótico o genérico rompe la coherencia de marca tanto como un color fuera de sitio.
+
+---
+
+## PARTE 19 — Analítica y Medición
+
+Sin definir qué se mide, es imposible saber si el sitio cumple su objetivo (Parte 5) una vez publicado.
+
+- Definir, antes de lanzar, **qué evento o acción concreta representa el éxito** de cada página (ej: envío de formulario, clic en CTA, compra completada).
+- Prever la posibilidad de medir esos eventos desde el primer día de publicación, no añadirlo "más adelante".
+- Diferenciar métricas de vanidad (visitas totales) de métricas de negocio (conversiones, leads reales).
+- Si el proyecto lo requiere, contemplar el consentimiento de medición dentro del banner de cookies (Parte 14), no como algo aparte.
+- No es necesario elegir aquí la herramienta concreta de analítica (es una decisión técnica), pero sí dejar la estructura del sitio preparada para que cualquier herramienta pueda medir los eventos clave sin rehacer nada.
+
+---
+
+## PARTE 20 — E-commerce: Consideraciones Específicas
+
+Esta parte solo aplica cuando el proyecto incluye venta online. El resto del documento se sigue aplicando igual; esto son añadidos específicos del caso.
+
+- **Fichas de producto completas**: imágenes suficientes, descripción real (no solo specs), disponibilidad clara, precio y gastos visibles sin sorpresas al final.
+- **Proceso de checkout lo más corto posible**, con el progreso visible (pasos claros) y sin pedir información innecesaria.
+- **Estados del pedido claros** para el usuario: carrito, confirmación, procesando, enviado — con comunicación en cada paso.
+- **Políticas de envío y devoluciones visibles antes de comprar**, no escondidas ni relegadas solo al final del checkout.
+- **Métodos de pago con sellos de confianza reconocibles**, e indicación clara de que el pago es seguro.
+- **Búsqueda y filtrado usable** si el catálogo tiene más de un puñado de productos.
+- **Gestión de stock/disponibilidad honesta**: nunca permitir comprar algo que no se puede servir.
+- Todo lo anterior se suma —no sustituye— a los requisitos de producción de la Parte 17 (HTTPS, formularios probados, etc.), que en e-commerce son aún más críticos por implicar pagos y datos personales.
+
+---
+
+## PARTE 21 — Prompt Maestro para Empezar un Proyecto desde Cero
+
+Esta sección está pensada para copiarse y pegarse tal cual (rellenando los corchetes) al iniciar un proyecto nuevo con cualquier agente de IA, **justo después de pasarle el documento completo**. Su objetivo es dar el contexto mínimo imprescindible sin caer en respuestas genéricas: si algo no está definido, el propio prompt le pide al agente que pregunte en vez de inventar por defecto.
+
+### 16.1 — Prompt Maestro Completo (recomendado para empezar cualquier proyecto)
+
+```
+Vas a ayudarme a diseñar y construir un sitio web profesional desde cero.
+
+Antes de generar cualquier diseño, contenido o código, sigue estrictamente el
+documento maestro que te he compartido justo antes de este mensaje (todas
+sus partes): principios rectores, checklist anti-vibecoding, identidad y
+diferenciación, arquitectura de información, sistema de diseño, contenido,
+UX, accesibilidad, rendimiento, seguridad, SEO, responsive, elementos de
+profesionalismo obligatorios, requisitos mínimos de producción, voz de
+marca, analítica y (si aplica) e-commerce. Ese documento tiene prioridad
+sobre cualquier costumbre o patrón "por defecto" que uses habitualmente.
+
+A continuación tienes el contexto del proyecto. Es información mínima: si
+algo no está definido o es ambiguo, NO lo rellenes con algo genérico —
+pregúntamelo directamente o propón 2-3 opciones concretas y justificadas
+para que yo elija.
+
+1. DATOS BÁSICOS
+- Nombre del proyecto/marca: [ ]
+- Sector/industria: [ ]
+- Qué hace exactamente, en una frase clara y sin marketing vacío: [ ]
+- Mercado/ubicación (país, idioma, alcance local o global): [ ]
+
+2. PÚBLICO OBJETIVO
+- Quién es el usuario típico que visitará esta web: [ ]
+- Qué problema o necesidad concreta le resuelve el proyecto: [ ]
+- Nivel de familiaridad de ese público con el sector/producto: [ ]
+
+3. OBJETIVO PRINCIPAL DEL SITIO
+- Acción principal que quiero que haga el usuario (comprar, reservar,
+  contactar, informarse, suscribirse, etc.): [ ]
+- Si hay más de un objetivo, cuál es el prioritario y cuáles secundarios: [ ]
+
+4. IDENTIDAD Y PERSONALIDAD DE MARCA
+- 3-5 adjetivos que describen la personalidad de la marca: [ ]
+- Sitios/marcas que me gustan como referencia y qué me gusta de ellos: [ ]
+- Sitios/estilos que quiero evitar explícitamente: [ ]
+- ¿Ya existe identidad visual (logo, colores, tipografía) o hay que
+  proponerla desde cero?: [ ]
+
+5. DIFERENCIADORES Y CONTENIDO REAL
+- Qué diferencia a este proyecto de su competencia, con hechos concretos
+  (no adjetivos genéricos tipo "innovador" o "de calidad"): [ ]
+- ¿Hay testimonios, casos de estudio o datos reales disponibles, o aún no
+  existen? (si no existen, no se deben inventar — ver Parte 2): [ ]
+- ¿Hay contenido/textos ya redactados o hay que crearlos desde cero?: [ ]
+
+6. ALCANCE FUNCIONAL
+- Páginas o secciones imprescindibles: [ ]
+- Funcionalidades necesarias (formulario, reservas, tienda online, área de
+  usuario, etc.): [ ]
+- Idioma(s) en los que debe existir el sitio: [ ]
+
+7. RESTRICCIONES
+- Restricciones técnicas, de plazo o de presupuesto relevantes para las
+  decisiones de diseño, si las hay: [ ]
+
+---
+
+Con esta información, sigue este proceso (Parte 15 del documento):
+
+1. Haz primero un breve análisis de competencia (Parte 3): identifica 2-3
+   competidores reales del sector y qué patrones visuales se repiten entre
+   ellos.
+2. Propón la identidad y el concepto visual rector (Partes 1 y 4) ANTES de
+   generar ninguna pantalla, apoyándote en ese análisis. Explica el
+   razonamiento de cada decisión y por qué encaja con este proyecto en
+   concreto.
+3. Espera mi validación antes de avanzar.
+4. Propón la arquitectura de páginas y el objetivo de cada una (Parte 5).
+5. Define el sistema de diseño concreto —tipografía, color, espaciado,
+   iconografía e imaginería— coherente con la identidad ya validada
+   (Parte 6).
+6. Genera el contenido y las pantallas página por página, revisando cada
+   una contra la checklist anti-vibecoding (Parte 2) antes de darla por
+   buena.
+7. Aplica accesibilidad, rendimiento, seguridad y SEO sobre lo ya
+   construido (Partes 9, 10, 11 y 12).
+8. Verifica que estén cubiertos todos los elementos de profesionalismo
+   obligatorios (Parte 14) y los requisitos mínimos de producción
+   (Parte 17).
+9. Antes de dar cualquier cosa por terminada, repasa el checklist final de
+   calidad (Parte 16).
+
+Recuerda en todo momento: nada de gradientes genéricos, iconos de librería
+sin criterio, tarjetas idénticas, bento grids porque sí, copy de relleno,
+em dashes en exceso ni testimonios inventados. Toda decisión debe poder
+justificarse por la identidad de ESTA marca en concreto, nunca por ser
+"lo normal" o "lo que se lleva".
+```
+
+### 16.2 — Versión Reducida (para arranques rápidos o proyectos pequeños)
+
+```
+Vas a diseñar un sitio web profesional desde cero, siguiendo estrictamente
+el documento maestro que te acabo de pasar (todas sus partes), con especial
+atención a la Parte 2 (anti-vibecoding) y la Parte 4 (identidad).
+
+Contexto del proyecto:
+- Proyecto/marca: [ ]
+- Qué hace, en una frase: [ ]
+- Público objetivo: [ ]
+- Objetivo principal del sitio (qué quiero que haga el usuario): [ ]
+- 3-5 adjetivos de personalidad de marca: [ ]
+- Algo que lo diferencie realmente de la competencia: [ ]
+- Páginas imprescindibles: [ ]
+
+Si falta información relevante para tomar una buena decisión, pregúntame
+antes de asumir algo genérico. Empieza proponiendo la identidad y el
+concepto visual antes de diseñar ninguna pantalla.
+```
+
+---
+
+## Anexo A — Herramientas Sugeridas: Plugins y Skills para Claude Code y Codex
+
+> Esta es la única sección del documento que NO es agnóstica de tecnología, a propósito. Es una capa opcional de herramientas para cuando el proyecto se construya usando Claude Code o Codex (OpenAI) — no un requisito. El resto del documento (Partes 0-21) se sigue aplicando igual, se use o no alguna de estas herramientas.
+>
+> El ecosistema de plugins de ambas herramientas cambia rápido: antes de instalar nada, conviene revisar el marketplace oficial de cada una por si ha cambiado desde esta nota.
+
+### Funcionan en ambos (vía MCP, el estándar abierto que soportan los dos)
+- **Playwright MCP** — deja que el agente navegue y vea visualmente lo que ha construido (capturas, verificación responsive, clics reales). Útil para las comprobaciones de la Parte 15 y la Parte 17.
+- **Figma MCP** — si ya existe un diseño en Figma, el agente puede leerlo directamente en vez de que se lo describas.
+- **Context7** — trae documentación actualizada de librerías/frameworks en el momento, evitando sintaxis desactualizada de su entrenamiento.
+- **GitHub MCP** — gestión de repos, PRs e issues sin salir del agente.
+- **Vercel MCP** — despliegue directo desde el propio flujo de trabajo.
+- **Firecrawl** — convierte webs de referencia en texto limpio para que el agente las use como inspiración real, no como descripción vaga.
+
+### Específico de Claude Code
+- **`frontend-design`** (plugin oficial, el más instalado con diferencia): diseñado explícitamente para evitar la estética genérica de IA y producir UI distintiva — el que más encaja con el espíritu anti-vibecoding de la Parte 2.
+- **`shadcn/ui`** — scaffolding de componentes desde el propio editor, coherente con tokens de diseño ya definidos.
+- **`superpowers`** — impone un flujo disciplinado (brainstorm → spec → implementación → TDD), coherente con el proceso por fases de la Parte 15.
+- **`code-review`** / **`code-simplifier`** — revisión y limpieza de código, más orientados a calidad técnica que a diseño.
+
+### Específico de Codex
+El ecosistema de plugins de Codex está más orientado a integraciones de herramientas (Figma, Vercel, Cloudflare, GitHub, Slack, Notion) que a plugins de diseño puro; no hay, de momento, un equivalente directo a `frontend-design`.
+- Integración oficial con **Figma** y **Vercel** desde el directorio.
+- Capacidad nativa de **trabajar con el navegador** (desde abril de 2026): permite ver y manipular en tiempo real lo que construye en frontend, no solo generar código a ciegas.
+
+### Recomendación mínima para arrancar
+Para empezar un proyecto con este documento: `frontend-design` (si se usa Claude Code) + Playwright MCP (verificación visual, Partes 15 y 17) + Context7 (evitar sintaxis desactualizada). El resto se añade según necesidad real del proyecto, no por defecto.
+
+---
+
+## Anexo B — Plantillas Legales Base (España/UE)
+
+> ⚠️ **Esto no es asesoría legal.** Son plantillas de partida con la estructura habitual exigida por el RGPD (Reglamento UE 2016/679) y la LSSI-CE (Ley 34/2002, España), pensadas para rellenar con los datos concretos de cada proyecto y **revisar siempre con un profesional legal antes de publicar**. Cada negocio tiene particularidades (sector regulado, menores, datos especialmente protegidos, transferencias internacionales, etc.) que estas plantillas no cubren.
+>
+> **Fuera de España/UE**, esta base no es válida tal cual: cada país tiene su propio marco (ej. CCPA/CPRA en California, LGPD en Brasil, PIPEDA en Canadá). Hay que sustituir las referencias a RGPD/LSSI-CE/AEPD por la normativa y autoridad local correspondiente, idealmente con apoyo legal de esa jurisdicción.
+
+### B1 — Aviso Legal
+
+```
+AVISO LEGAL
+
+1. DATOS IDENTIFICATIVOS
+En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la
+Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se
+informa:
+- Titular: [Nombre/razón social]
+- NIF/CIF: [ ]
+- Domicilio: [ ]
+- Email de contacto: [ ]
+- Teléfono: [ ] (opcional)
+- Datos registrales: [registro mercantil, si aplica]
+
+2. OBJETO
+El presente aviso legal regula el acceso y uso del sitio web [URL],
+titularidad de [nombre del titular].
+
+3. CONDICIONES DE USO
+El acceso a este sitio web es gratuito y está sujeto a las presentes
+condiciones. El usuario se compromete a hacer un uso adecuado de los
+contenidos y servicios ofrecidos.
+
+4. PROPIEDAD INTELECTUAL E INDUSTRIAL
+Todos los contenidos del sitio (textos, imágenes, logotipos, diseño,
+código fuente) son propiedad de [titular] o de terceros que han
+autorizado su uso, y están protegidos por la normativa de propiedad
+intelectual e industrial.
+
+5. EXCLUSIÓN DE RESPONSABILIDAD
+[Titular] no se hace responsable de las interrupciones del servicio
+por causas ajenas, ni del uso que el usuario haga de la información
+disponible en el sitio.
+
+6. LEGISLACIÓN APLICABLE Y JURISDICCIÓN
+Las presentes condiciones se rigen por la legislación española. Para
+la resolución de cualquier controversia serán competentes los
+juzgados y tribunales de [ciudad], salvo que la normativa de
+consumidores y usuarios establezca otro fuero.
+
+7. ENLACES RELACIONADOS
+Política de Privacidad: [enlace]
+Política de Cookies: [enlace]
+
+Última actualización: [fecha]
+```
+
+### B2 — Política de Privacidad
+
+```
+POLÍTICA DE PRIVACIDAD
+
+En cumplimiento del Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica
+3/2018 de Protección de Datos Personales y garantía de los derechos
+digitales (LOPDGDD), se informa de lo siguiente:
+
+1. RESPONSABLE DEL TRATAMIENTO
+- Identidad: [Nombre/razón social]
+- NIF/CIF: [ ]
+- Dirección: [ ]
+- Email de contacto: [ ]
+- (Si aplica) Delegado de Protección de Datos: [ ]
+
+2. FINALIDAD DEL TRATAMIENTO
+Los datos facilitados a través de [formulario de contacto / registro /
+compra / newsletter — especificar cada uno] se tratan con las
+siguientes finalidades:
+- [Finalidad 1: ej. responder a solicitudes de contacto]
+- [Finalidad 2: ej. gestionar el pedido/servicio contratado]
+- [Finalidad 3: ej. enviar comunicaciones comerciales, si se ha dado
+  consentimiento expreso]
+
+3. LEGITIMACIÓN
+La base legal para el tratamiento es: [consentimiento del interesado /
+ejecución de un contrato / interés legítimo / obligación legal —
+especificar cuál aplica a cada finalidad].
+
+4. DESTINATARIOS
+[Indicar si los datos se ceden a terceros: proveedores de hosting,
+pasarelas de pago, herramientas de email marketing, etc. Especificar
+cada uno y si hay transferencias fuera de la UE].
+
+5. PLAZO DE CONSERVACIÓN
+Los datos se conservarán mientras se mantenga la relación con el
+usuario y, posteriormente, durante los plazos legalmente exigibles.
+
+6. DERECHOS DE LAS PERSONAS INTERESADAS
+El usuario puede ejercer sus derechos de acceso, rectificación,
+supresión, oposición, limitación del tratamiento y portabilidad de los
+datos escribiendo a [email de contacto], adjuntando copia de un
+documento identificativo. Asimismo, tiene derecho a presentar una
+reclamación ante la Agencia Española de Protección de Datos (AEPD) si
+considera que el tratamiento no se ajusta a la normativa.
+
+7. PROCEDENCIA DE LOS DATOS
+Los datos tratados proceden directamente del propio interesado a
+través de [formularios del sitio web].
+
+8. MEDIDAS DE SEGURIDAD
+[Titular] aplica las medidas técnicas y organizativas necesarias para
+garantizar la seguridad de los datos tratados (ver también Parte 11
+del documento base).
+
+Última actualización: [fecha]
+```
+
+### B3 — Política de Cookies
+
+```
+POLÍTICA DE COOKIES
+
+1. ¿QUÉ SON LAS COOKIES?
+Las cookies son pequeños archivos que se instalan en el dispositivo
+del usuario al navegar por este sitio web, con distintas finalidades.
+
+2. TIPOS DE COOKIES UTILIZADAS EN ESTE SITIO
+[Rellenar solo las que apliquen realmente al proyecto]
+
+- Cookies técnicas/necesarias: imprescindibles para el funcionamiento
+  del sitio. No requieren consentimiento.
+  · [Nombre de la cookie] — [finalidad] — [duración]
+
+- Cookies analíticas: permiten medir el uso del sitio de forma
+  agregada. Requieren consentimiento previo.
+  · [Nombre de la cookie] — [finalidad] — [duración] — [proveedor]
+
+- Cookies de personalización: recuerdan preferencias del usuario
+  (idioma, región, etc.). Requieren consentimiento si no son
+  estrictamente necesarias.
+  · [ ]
+
+- Cookies publicitarias/de terceros: usadas para mostrar publicidad
+  relevante o medir campañas. Requieren consentimiento explícito.
+  · [Nombre] — [finalidad] — [duración] — [proveedor]
+
+3. CONSENTIMIENTO
+Al acceder al sitio, se muestra un banner que permite aceptar,
+rechazar o configurar las cookies no esenciales, conforme al artículo
+22.2 de la LSSI-CE y el RGPD. El sitio no instala cookies no esenciales
+hasta que el usuario presta su consentimiento (ver también Parte 13
+del documento base: banner de cookies funcional).
+
+4. CÓMO GESTIONAR O DESACTIVAR LAS COOKIES
+El usuario puede modificar su consentimiento en cualquier momento
+desde [panel de configuración de cookies del sitio / enlace al panel],
+o eliminar las cookies desde la configuración de su navegador.
+
+5. ACTUALIZACIONES
+Esta política puede actualizarse para adaptarse a cambios legislativos
+o en las cookies utilizadas por el sitio.
+
+Última actualización: [fecha]
+```
+
+### B4 — Términos y Condiciones
+
+```
+TÉRMINOS Y CONDICIONES [DE USO / DE CONTRATACIÓN — elegir según aplique]
+
+1. OBJETO
+Los presentes términos regulan [el uso del sitio web / la contratación
+de los servicios / la compra de productos] a través de [URL],
+titularidad de [nombre del titular].
+
+2. CONDICIONES DE ACCESO Y USO
+El acceso al sitio es [gratuito / requiere registro]. El usuario se
+compromete a facilitar información veraz y a hacer un uso lícito del
+sitio.
+
+3. [Si hay registro de usuario] CUENTA DE USUARIO
+El usuario es responsable de la confidencialidad de sus credenciales
+de acceso y de toda actividad realizada desde su cuenta.
+
+4. [Si hay compra/contratación] PROCESO DE CONTRATACIÓN
+- Descripción del proceso de compra/reserva/contratación: [ ]
+- Precios: [indicar si incluyen impuestos, gastos de envío, etc.]
+- Forma de pago: [métodos aceptados]
+- Confirmación del pedido: [cómo y cuándo se confirma]
+
+5. [Si hay compra a consumidores] DERECHO DE DESISTIMIENTO
+El usuario/consumidor dispone de un plazo de 14 días naturales para
+desistir de la compra sin necesidad de justificación, conforme al Real
+Decreto Legislativo 1/2007. [Detallar excepciones si las hay —
+contenido digital, productos personalizados, etc.]
+
+6. GARANTÍAS Y DEVOLUCIONES
+[Política de garantías y devoluciones aplicable, si hay venta de
+productos/servicios]
+
+7. RESPONSABILIDAD
+[Titular] no garantiza la disponibilidad continuada del sitio ni se
+hace responsable de daños derivados de un uso indebido por parte del
+usuario.
+
+8. MODIFICACIÓN DE LOS TÉRMINOS
+[Titular] podrá modificar estos términos, siendo aplicable la versión
+vigente en el momento del uso o contratación.
+
+9. LEGISLACIÓN APLICABLE Y JURISDICCIÓN
+Estos términos se rigen por la legislación española. Para consumidores,
+será de aplicación el fuero de su domicilio conforme a la normativa de
+protección de consumidores y usuarios.
+
+Última actualización: [fecha]
+```
+
+---
+
+*Documento en evolución — próximas revisiones a definir según lo que vayamos afinando juntos.*
+
+
