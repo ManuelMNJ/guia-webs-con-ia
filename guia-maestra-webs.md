@@ -1,6 +1,6 @@
 # 📘 Documento Maestro para la Creación de Sitios Web Profesionales
 
-> **Versión:** 1.1
+> **Versión:** 1.2
 > **Propósito:** Este documento es una guía viva, agnóstica de tecnología, pensada para dar a cualquier agente de IA (o a cualquier diseñador/desarrollador) el contexto necesario para construir un sitio web profesional, con identidad propia y sin aspecto de "hecho a medias con IA".
 
 ---
@@ -31,7 +31,8 @@
 - [Parte 18 — Voz de Marca](#parte-18--voz-de-marca)
 - [Parte 19 — Analítica y Medición](#parte-19--analítica-y-medición)
 - [Parte 20 — E-commerce: Consideraciones Específicas](#parte-20--e-commerce-consideraciones-específicas)
-- [Parte 21 — Prompt Maestro para Empezar un Proyecto desde Cero](#parte-21--prompt-maestro-para-empezar-un-proyecto-desde-cero)
+- [Parte 21 — Sitios Multidioma](#parte-21--sitios-multidioma)
+- [Parte 22 — Prompt Maestro para Empezar un Proyecto desde Cero](#parte-22--prompt-maestro-para-empezar-un-proyecto-desde-cero)
 - [Anexo A — Herramientas Sugeridas: Plugins y Skills para Claude Code y Codex](#anexo-a--herramientas-sugeridas-plugins-y-skills-para-claude-code-y-codex)
 - [Anexo B — Plantillas Legales Base (España/UE)](#anexo-b--plantillas-legales-base-españaue)
 
@@ -226,6 +227,14 @@ A partir de ahí se define el sistema de diseño (Parte 6), pero siempre derivad
 - **Respetar `prefers-reduced-motion`** (o el mecanismo equivalente): los usuarios sensibles al movimiento deben poder navegar sin animaciones agresivas ni parallax forzoso.
 - **Si el proyecto incluye modo oscuro**, debe cumplir los mismos estándares de contraste y mantener la identidad de marca — no es solo "invertir colores".
 
+### Obligación legal en la UE: Ley Europea de Accesibilidad (EAA)
+- Desde el **28 de junio de 2025** se aplica la Directiva (UE) 2019/882, transpuesta en España por la **Ley 11/2023**. Para ciertos servicios ya no es solo una buena práctica.
+- **A quién afecta**, entre otros: comercio electrónico (cualquier venta online a consumidores), servicios bancarios, transporte de pasajeros (webs y apps de venta de billetes, información de viaje), libros electrónicos y comunicaciones electrónicas.
+- **Exención principal**: las microempresas que prestan servicios (menos de 10 personas empleadas y facturación o balance anual de 2 millones de euros o menos).
+- **Referencia técnica**: la norma EN 301 549, que remite a **WCAG 2.1 nivel AA**. Como objetivo de diseño conviene apuntar directamente a WCAG 2.2 AA, que la incluye.
+- Los servicios afectados deben **publicar información sobre cómo cumplen los requisitos de accesibilidad** (habitualmente, una declaración de accesibilidad enlazada desde el footer).
+- Como el resto de cuestiones legales de este documento: dejar la estructura preparada y confirmar con un profesional si el proyecto concreto está obligado.
+
 ---
 
 ## PARTE 10 — Rendimiento y Optimización (principios generales)
@@ -235,6 +244,20 @@ A partir de ahí se define el sistema de diseño (Parte 6), pero siempre derivad
 - Evitar recursos innecesarios que no aporten valor real a la experiencia.
 - Diseñar pensando en conexiones no siempre óptimas (no asumir banda ancha ilimitada).
 - Las animaciones e interacciones no deben degradar la fluidez percibida del sitio.
+
+### Objetivos medibles (Core Web Vitals)
+"Carga rápido" no se puede comprobar; estos umbrales sí. Son métricas independientes de la tecnología usada y las que tienen en cuenta los buscadores:
+
+| Métrica | Qué mide | Objetivo |
+|---|---|---|
+| **LCP** (Largest Contentful Paint) | Cuánto tarda en verse el contenido principal | ≤ 2,5 s |
+| **INP** (Interaction to Next Paint) | Cuánto tarda la página en responder a un clic o toque | ≤ 200 ms |
+| **CLS** (Cumulative Layout Shift) | Cuánto "salta" el contenido mientras carga | ≤ 0,1 |
+
+- Medir **en móvil**, no solo en escritorio, y con una conexión limitada simulada.
+- Antes de publicar: medición de laboratorio en las páginas principales (home, páginas de conversión, la plantilla más pesada).
+- Después de publicar: datos de usuarios reales, donde el objetivo debe cumplirse en al menos el 75% de las visitas.
+- Son mínimos, no metas: un sitio que los cumple justo no está "optimizado", solo aprobado.
 
 ---
 
@@ -264,6 +287,7 @@ Principios generales de seguridad aplicables a cualquier proyecto, sea cual sea 
 - **Archivo robots.txt y sitemap** configurados correctamente, indicando qué debe rastrearse e indexarse.
 - **Datos estructurados (schema markup)** relevantes para el tipo de negocio (ej: esquema de negocio local con dirección, horario y contacto, si aplica), para mejorar cómo aparece en resultados de búsqueda.
 - Estructura pensada para que buscadores entiendan de qué trata cada página sin ambigüedad.
+- **Si el sitio tiene varios idiomas**, ver Parte 21 (URL por idioma, `hreflang`, metadatos traducidos).
 
 ---
 
@@ -305,7 +329,7 @@ Un sitio no está "completo" profesionalmente si le falta alguno de estos elemen
 Sugerencia de flujo para ir construyendo un proyecto usando este documento como base. Cada paso incluye un mini-checklist: no se avanza al siguiente paso hasta poder marcar todos sus puntos, para detectar fallos pronto en vez de al final.
 
 **1. Contexto inicial**
-Pegar el documento completo + brief del proyecto concreto (sector, público, personalidad de marca, referencias), idealmente con el Prompt Maestro de la Parte 21.
+Pegar el documento completo + brief del proyecto concreto (sector, público, personalidad de marca, referencias), idealmente con el Prompt Maestro de la Parte 22.
 - [ ] ¿El agente tiene el documento completo, no solo un resumen?
 - [ ] ¿El brief cubre sector, público objetivo y objetivo principal del sitio?
 
@@ -335,13 +359,14 @@ Pedir la **Parte 6** aplicada al proyecto: tipografía, color, espaciado, cohere
 - [ ] ¿Están definidos el tono, el trato (tú/usted) y el vocabulario propio de la marca?
 
 **7. Construcción página por página**
-Generar página por página, revisando siempre contra la **Parte 2 (anti-vibecoding)** antes de dar cada una por buena. Si hay venta online, aplicar también la **Parte 20 (e-commerce)**.
+Generar página por página, revisando siempre contra la **Parte 2 (anti-vibecoding)** antes de dar cada una por buena. Si hay venta online, aplicar también la **Parte 20 (e-commerce)**; si hay varios idiomas, la **Parte 21 (multidioma)**.
 - [ ] ¿Cada página pasa la pregunta "¿podría ser de cualquier otra empresa?" con un NO?
 - [ ] ¿El copy de cada página es específico del proyecto, sin relleno genérico?
 
 **8. Accesibilidad, rendimiento, seguridad, SEO y analítica**
 Pasada de las Partes 9, 10, 11, 12 y 19 (accesibilidad, rendimiento, seguridad, SEO y analítica) sobre el resultado ya construido.
 - [ ] ¿Contraste y navegación por teclado comprobados?
+- [ ] ¿LCP, INP y CLS medidos en móvil y dentro de los umbrales de la Parte 10?
 - [ ] ¿Formularios y accesos protegidos frente a spam, inyecciones y fuerza bruta?
 - [ ] ¿Metadatos (título, descripción) definidos en todas las páginas?
 - [ ] ¿Está definido y medible el evento de éxito de cada página?
@@ -360,14 +385,15 @@ Antes de dar un proyecto por terminado, repasar:
 - [ ] ¿Todos los textos son específicos del proyecto, sin relleno genérico?
 - [ ] ¿Hay jerarquía clara de acciones (CTA primario vs secundario)?
 - [ ] ¿Se ve y funciona bien en móvil, tablet y escritorio?
-- [ ] ¿Cumple contraste y accesibilidad básica?
-- [ ] ¿Carga rápido y sin bloqueos visuales?
+- [ ] ¿Cumple contraste y accesibilidad básica, y la Ley Europea de Accesibilidad si el proyecto está obligado (Parte 9)?
+- [ ] ¿Cumple los umbrales de rendimiento en móvil (LCP, INP y CLS, Parte 10)?
 - [ ] ¿Tiene todos los elementos de profesionalismo (Parte 14)?
 - [ ] ¿Los estados límite (vacío, error, carga) están diseñados, no improvisados?
 - [ ] ¿SEO básico cubierto en todas las páginas?
 - [ ] ¿Formularios y accesos protegidos (Parte 11)?
 - [ ] ¿La voz de marca es la misma en errores, confirmaciones y emails automáticos (Parte 18)?
 - [ ] ¿Los eventos de conversión se pueden medir desde el primer día (Parte 19)?
+- [ ] Si es multidioma, ¿cada idioma está completo, revisado y bien enlazado entre versiones (Parte 21)?
 - [ ] ¿Cumple todos los requisitos obligatorios de producción (Parte 17)?
 
 ---
@@ -387,6 +413,9 @@ A diferencia del resto del documento (que en su mayoría implica decisiones de d
 - **Datos de contacto y legales idénticos en todos los lugares donde aparecen** (footer, página de contacto, perfiles externos): cualquier inconsistencia (teléfono, horario, dirección) transmite falta de profesionalismo.
 - **Sin errores visibles** en consola ni fallos técnicos detectables por un usuario o un buscador.
 - **Posibilidad real de revertir a un estado anterior** antes de publicar cambios importantes (copia de seguridad o equivalente).
+- **Correos del sitio que no acaben en spam**: los emails de formularios, confirmaciones y pedidos se envían desde el dominio propio, con los registros de autenticación del dominio configurados (SPF, DKIM y DMARC), y se comprueba que llegan a la bandeja de entrada de los principales proveedores, no solo que "se envían".
+- **Monitorización de disponibilidad activa**: aviso automático si el sitio deja de responder, para enterarse antes que los usuarios.
+- **Certificado HTTPS con renovación automática** (o aviso con antelación antes de que caduque): un certificado caducado muestra al visitante una advertencia de seguridad a pantalla completa.
 
 ---
 
@@ -425,15 +454,48 @@ Esta parte solo aplica cuando el proyecto incluye venta online. El resto del doc
 - **Métodos de pago con sellos de confianza reconocibles**, e indicación clara de que el pago es seguro.
 - **Búsqueda y filtrado usable** si el catálogo tiene más de un puñado de productos.
 - **Gestión de stock/disponibilidad honesta**: nunca permitir comprar algo que no se puede servir.
+- **Accesibilidad como obligación legal**: en la UE, la venta online a consumidores entra en el ámbito de la Ley Europea de Accesibilidad salvo exención de microempresa (ver Parte 9). Todo el recorrido de compra (búsqueda, ficha, carrito, checkout y pago) debe poder completarse con teclado y lector de pantalla.
 - Todo lo anterior se suma —no sustituye— a los requisitos de producción de la Parte 17 (HTTPS, formularios probados, etc.), que en e-commerce son aún más críticos por implicar pagos y datos personales.
 
 ---
 
-## PARTE 21 — Prompt Maestro para Empezar un Proyecto desde Cero
+## PARTE 21 — Sitios Multidioma
+
+Esta parte solo aplica cuando el sitio existe en más de un idioma. Una traducción descuidada se nota tanto como el copy de relleno de la Parte 2, y en sectores como el turismo suele ser lo primero que ve el visitante extranjero.
+
+### Decisión y alcance
+- **Elegir los idiomas por mercado real**, no "por si acaso": cada idioma publicado es un sitio que hay que mantener.
+- **Cada idioma publicado está completo**: nada de páginas a medio traducir, ni de mezclar idiomas en una misma página, ni de enlaces que llevan a contenido en otro idioma sin avisar.
+
+### Traducción y localización
+- **Traducción revisada por una persona nativa** (o con dominio real del idioma). La traducción automática sin revisión es un delator igual de claro que el copy genérico.
+- **Localizar, no solo traducir**: formatos de fecha, hora, moneda, unidades, números de teléfono con prefijo internacional y referencias culturales adaptadas a cada mercado.
+- **La voz de marca (Parte 18) se define para cada idioma**: el trato (tú/usted, *du/Sie*, *tu/vous*) y el tono no se trasladan literalmente de un idioma a otro.
+- **Se traduce todo**, no solo el texto visible: títulos y descripciones (Parte 12), textos alternativos, URLs, mensajes de error y confirmación, emails automáticos, banner de cookies y textos legales.
+
+### Estructura y SEO
+- **Una URL propia por idioma** (ej: `/es/`, `/en/`, `/de/`). Cambiar el idioma solo con una cookie o un script sobre la misma URL impide que los buscadores indexen las demás versiones.
+- **Etiquetas `hreflang`** (o el mecanismo equivalente): cada versión indica todas sus equivalentes en otros idiomas, incluida ella misma, más una versión por defecto (`x-default`).
+- **Idioma declarado en cada página**, para que navegadores, traductores y lectores de pantalla lo pronuncien correctamente (ver Parte 9).
+- **El sitemap incluye todas las versiones** de cada página.
+
+### Selector de idioma
+- **Visible y en el mismo sitio en todas las páginas**, con cada idioma escrito en su propia lengua ("English", "Deutsch", "Français").
+- **Sin banderas como único indicador**: una bandera representa un país, no un idioma (el español no es solo España, el inglés no es solo Reino Unido).
+- **Al cambiar de idioma, el usuario se queda en la página equivalente**, no se le devuelve a la home.
+- **No redirigir automáticamente** según la ubicación o el idioma del navegador sin dejar elegir: como mucho, sugerir el idioma y recordar la elección del usuario.
+
+### Diseño
+- **Pensar el diseño para textos más largos**: el alemán o el francés pueden ocupar bastante más que el español o el inglés. Botones, menús y titulares no deben romperse ni cortarse en ningún idioma (comprobarlo, no suponerlo).
+- **Si algún idioma se escribe de derecha a izquierda** (árabe, hebreo), la composición entera debe invertirse correctamente, no solo el texto.
+
+---
+
+## PARTE 22 — Prompt Maestro para Empezar un Proyecto desde Cero
 
 Esta sección está pensada para copiarse y pegarse tal cual (rellenando los corchetes) al iniciar un proyecto nuevo con cualquier agente de IA, **justo después de pasarle el documento completo**. Su objetivo es dar el contexto mínimo imprescindible sin caer en respuestas genéricas: si algo no está definido, el propio prompt le pide al agente que pregunte en vez de inventar por defecto.
 
-### 21.1 — Prompt Maestro Completo (recomendado para empezar cualquier proyecto)
+### 22.1 — Prompt Maestro Completo (recomendado para empezar cualquier proyecto)
 
 ```
 Vas a ayudarme a diseñar y construir un sitio web profesional desde cero.
@@ -444,7 +506,7 @@ sus partes): principios rectores, checklist anti-vibecoding, análisis de
 competencia, identidad y diferenciación, arquitectura de información, sistema de diseño, contenido,
 UX, accesibilidad, rendimiento, seguridad, SEO, responsive, elementos de
 profesionalismo obligatorios, requisitos mínimos de producción, voz de
-marca, analítica y (si aplica) e-commerce. Ese documento tiene prioridad
+marca, analítica y (si aplica) e-commerce y multidioma. Ese documento tiene prioridad
 sobre cualquier costumbre o patrón "por defecto" que uses habitualmente.
 
 A continuación tienes el contexto del proyecto. Es información mínima: si
@@ -512,7 +574,8 @@ Con esta información, sigue este proceso (Parte 15 del documento):
    una contra la checklist anti-vibecoding (Parte 2) antes de darla por
    buena.
 7. Aplica accesibilidad, rendimiento, seguridad y SEO sobre lo ya
-   construido (Partes 9, 10, 11 y 12).
+   construido (Partes 9, 10, 11 y 12). Si el sitio tiene más de un
+   idioma, aplica también la Parte 21.
 8. Verifica que estén cubiertos todos los elementos de profesionalismo
    obligatorios (Parte 14) y los requisitos mínimos de producción
    (Parte 17).
@@ -526,7 +589,7 @@ justificarse por la identidad de ESTA marca en concreto, nunca por ser
 "lo normal" o "lo que se lleva".
 ```
 
-### 21.2 — Versión Reducida (para arranques rápidos o proyectos pequeños)
+### 22.2 — Versión Reducida (para arranques rápidos o proyectos pequeños)
 
 ```
 Vas a diseñar un sitio web profesional desde cero, siguiendo estrictamente
@@ -551,9 +614,9 @@ concepto visual antes de diseñar ninguna pantalla.
 
 ## Anexo A — Herramientas Sugeridas: Plugins y Skills para Claude Code y Codex
 
-> Esta es la única sección del documento que NO es agnóstica de tecnología, a propósito. Es una capa opcional de herramientas para cuando el proyecto se construya usando Claude Code o Codex (OpenAI) — no un requisito. El resto del documento (Partes 0-21) se sigue aplicando igual, se use o no alguna de estas herramientas.
+> Esta es la única sección del documento que NO es agnóstica de tecnología, a propósito. Es una capa opcional de herramientas para cuando el proyecto se construya usando Claude Code o Codex (OpenAI) — no un requisito. El resto del documento (Partes 0-22) se sigue aplicando igual, se use o no alguna de estas herramientas.
 >
-> El ecosistema de plugins de ambas herramientas cambia rápido: antes de instalar nada, conviene revisar el marketplace oficial de cada una por si ha cambiado desde esta nota.
+> **Última revisión de este anexo: octubre de 2026.** El ecosistema de plugins de ambas herramientas cambia rápido: antes de instalar nada, conviene revisar el marketplace oficial de cada una, y revisar este anexo entero cada 3-6 meses. Las afirmaciones sobre popularidad o disponibilidad se refieren a la fecha de revisión.
 
 ### Funcionan en ambos (vía MCP, el estándar abierto que soportan los dos)
 - **Playwright MCP** — deja que el agente navegue y vea visualmente lo que ha construido (capturas, verificación responsive, clics reales). Útil para las comprobaciones de la Parte 15 y la Parte 17.
@@ -564,15 +627,15 @@ concepto visual antes de diseñar ninguna pantalla.
 - **Firecrawl** — convierte webs de referencia en texto limpio para que el agente las use como inspiración real, no como descripción vaga.
 
 ### Específico de Claude Code
-- **`frontend-design`** (plugin oficial, el más instalado con diferencia): diseñado explícitamente para evitar la estética genérica de IA y producir UI distintiva — el que más encaja con el espíritu anti-vibecoding de la Parte 2.
+- **`frontend-design`** (plugin oficial de Anthropic; de los más instalados a fecha de revisión): diseñado explícitamente para evitar la estética genérica de IA y producir UI distintiva — el que más encaja con el espíritu anti-vibecoding de la Parte 2.
 - **`shadcn/ui`** — scaffolding de componentes desde el propio editor, coherente con tokens de diseño ya definidos.
 - **`superpowers`** — impone un flujo disciplinado (brainstorm → spec → implementación → TDD), coherente con el proceso por fases de la Parte 15.
 - **`code-review`** / **`code-simplifier`** — revisión y limpieza de código, más orientados a calidad técnica que a diseño.
 
 ### Específico de Codex
-El ecosistema de plugins de Codex está más orientado a integraciones de herramientas (Figma, Vercel, Cloudflare, GitHub, Slack, Notion) que a plugins de diseño puro; no hay, de momento, un equivalente directo a `frontend-design`.
+El ecosistema de plugins de Codex está más orientado a integraciones de herramientas (Figma, Vercel, Cloudflare, GitHub, Slack, Notion) que a plugins de diseño puro; a fecha de revisión no hay un equivalente directo a `frontend-design`.
 - Integración oficial con **Figma** y **Vercel** desde el directorio.
-- Capacidad nativa de **trabajar con el navegador** (desde abril de 2026): permite ver y manipular en tiempo real lo que construye en frontend, no solo generar código a ciegas.
+- Capacidad nativa de **trabajar con el navegador** (disponible desde abril de 2026, según la información a fecha de revisión): permite ver y manipular en tiempo real lo que construye en frontend, no solo generar código a ciegas.
 
 ### Recomendación mínima para arrancar
 Para empezar un proyecto con este documento: `frontend-design` (si se usa Claude Code) + Playwright MCP (verificación visual, Partes 15 y 17) + Context7 (evitar sintaxis desactualizada). El resto se añade según necesidad real del proyecto, no por defecto.
@@ -797,7 +860,8 @@ protección de consumidores y usuarios.
 
 ## Historial de cambios
 
-- **1.1** (2026-10-03): corregidas las anclas del índice para GitHub, la numeración de la Parte 21 (21.1 y 21.2) y la referencia al banner de cookies del Anexo B3 (Parte 14). Ampliados el proceso de la Parte 15 y el checklist de la Parte 16 para cubrir seguridad, voz de marca, analítica y e-commerce.
+- **1.2** (2026-10-03): nueva Parte 21 (Sitios Multidioma); el Prompt Maestro pasa a ser la Parte 22. Añadidos umbrales medibles de rendimiento (Parte 10), Ley Europea de Accesibilidad (Partes 9 y 20), entregabilidad del correo, monitorización y renovación de HTTPS (Parte 17) y fecha de revisión en el Anexo A. Checklists de las Partes 15 y 16 actualizados. Añadido README al repositorio.
+- **1.1** (2026-10-03): corregidas las anclas del índice para GitHub, la numeración de las subsecciones del Prompt Maestro (entonces Parte 21) y la referencia al banner de cookies del Anexo B3 (Parte 14). Ampliados el proceso de la Parte 15 y el checklist de la Parte 16 para cubrir seguridad, voz de marca, analítica y e-commerce.
 - **1.0**: versión inicial.
 
 ---
