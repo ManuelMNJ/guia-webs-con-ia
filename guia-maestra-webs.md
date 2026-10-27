@@ -1,6 +1,6 @@
 # 📘 Documento Maestro para la Creación de Sitios Web Profesionales
 
-> **Versión:** 1.2
+> **Versión:** 1.3
 > **Propósito:** Este documento es una guía viva, agnóstica de tecnología, pensada para dar a cualquier agente de IA (o a cualquier diseñador/desarrollador) el contexto necesario para construir un sitio web profesional, con identidad propia y sin aspecto de "hecho a medias con IA".
 
 ---
@@ -190,6 +190,13 @@ A partir de ahí se define el sistema de diseño (Parte 6), pero siempre derivad
 - Botones, tarjetas y formularios con estados definidos: normal, hover, activo, deshabilitado, foco, error.
 - Sombras, bordes y radios de esquina consistentes en todo el sitio (un sistema, no decisiones sueltas).
 
+### De las referencias visuales a una interfaz propia
+
+- Reunir referencias concretas y anotar qué se quiere aprovechar de cada una: jerarquía, composición, tipografía, espaciado o comportamiento. Convertir esas decisiones en el sistema del proyecto antes de generar pantallas.
+- Una captura puede servir para explicar una composición al agente, pero no define navegación, estados, semántica ni comportamiento responsive. Esos aspectos deben diseñarse y comprobarse expresamente.
+- Adaptar las referencias a la identidad de marca y usar recursos propios o autorizados; no reproducir marcas, textos o imágenes ajenos como si fueran del proyecto.
+- Auditar la interfaz resultante contra las Partes 2, 6, 9 y 13. Registrar el problema concreto y el criterio que incumple, corregirlo y volver a comprobarlo en el navegador. El Anexo A recoge recursos opcionales para este flujo.
+
 ---
 
 ## PARTE 7 — Contenido y Copywriting
@@ -213,6 +220,14 @@ A partir de ahí se define el sistema de diseño (Parte 6), pero siempre derivad
 - Estados de carga, vacío y error diseñados explícitamente (nunca dejarlos "en blanco" o por defecto del navegador).
 - Formularios: validación clara, mensajes de error específicos y útiles, no genéricos.
 - Recorrido de usuario sin fricciones ni callejones sin salida (todo enlace lleva a algo, todo botón hace algo).
+
+### Animaciones, demos y mascotas cuando aporten valor
+
+- Definir primero su función: explicar el producto, acompañar la incorporación de usuarios, comunicar un estado o reforzar la identidad. No convertir la animación o la mascota en un requisito de todas las webs.
+- Preparar una referencia visual coherente con la marca y una especificación de estados y movimientos; conservar los originales editables y revisar las correcciones por escena o fotograma.
+- Distinguir un recurso audiovisual exportado de una interacción real: un vídeo que representa botones o formularios no sustituye componentes funcionales y accesibles.
+- Para integrarlo, comprobar transparencia o fondo, dimensiones, peso, carga y reproducción en los dispositivos objetivo. Ofrecer una versión estática cuando corresponda y respetar la preferencia de movimiento reducido (Partes 9 y 10).
+- La información necesaria y las acciones principales deben seguir disponibles aunque el recurso no se cargue o no se reproduzca. Las herramientas de creación son opcionales y se recogen en el Anexo A.
 
 ---
 
@@ -284,10 +299,19 @@ Principios generales de seguridad aplicables a cualquier proyecto, sea cual sea 
 - Imágenes con texto alternativo relevante (beneficia SEO y accesibilidad a la vez).
 - Metadatos para compartir en redes (vista previa con imagen, título y descripción propios).
 - **Enlaces internos** entre páginas y contenidos relacionados: ayudan a la navegación y a que los buscadores entiendan la relación entre páginas.
-- **Archivo robots.txt y sitemap** configurados correctamente, indicando qué debe rastrearse e indexarse.
+- **Rastreo e indexación diferenciados**: robots.txt controla el rastreo; el sitemap ayuda a descubrir URLs. Ninguno sustituye una regla de exclusión del índice ni el control de acceso a contenido privado. Revisar también las directivas de indexación y las URL canónicas.
 - **Datos estructurados (schema markup)** relevantes para el tipo de negocio (ej: esquema de negocio local con dirección, horario y contacto, si aplica), para mejorar cómo aparece en resultados de búsqueda.
 - Estructura pensada para que buscadores entiendan de qué trata cada página sin ambigüedad.
 - **Si el sitio tiene varios idiomas**, ver Parte 21 (URL por idioma, `hreflang`, metadatos traducidos).
+
+### Comprobación de descubrimiento tras el lanzamiento
+
+- Relacionar cada página de servicio con una necesidad o consulta real del público. Darle un título específico; evitar introducir todos los servicios y la marca de forma repetitiva en cada título.
+- Verificar el sitio en la consola del buscador, enviar el sitemap e inspeccionar la portada y las páginas públicas prioritarias. Solicitar su rastreo cuando proceda y revisar después el estado; la solicitud no garantiza indexación ni posicionamiento.
+- Comprobar que las páginas destinadas a búsqueda no conserven bloqueos del entorno de pruebas: robots.txt, directivas de exclusión, autenticación accidental o una URL canónica incorrecta. Mantener protegidas las áreas privadas.
+- No usar robots.txt como sustituto de una directiva de exclusión del índice: si impide rastrear una página, el buscador puede no llegar a leer esa directiva.
+- Si existe una actividad local que cumple los requisitos del servicio, mantener la ficha del negocio coherente con la web: nombre, categoría, dirección o zona de servicio, contacto y horario. Una actividad exclusivamente online no debe crear una ficha local por defecto.
+- Separar los problemas de medición, indexación y demanda: «no veo visitas» no identifica por sí solo cuál falla. Aplicar también las comprobaciones de la Parte 19. Servicios y documentación de referencia en el Anexo A.
 
 ---
 
@@ -362,6 +386,8 @@ Pedir la **Parte 6** aplicada al proyecto: tipografía, color, espaciado, cohere
 Generar página por página, revisando siempre contra la **Parte 2 (anti-vibecoding)** antes de dar cada una por buena. Si hay venta online, aplicar también la **Parte 20 (e-commerce)**; si hay varios idiomas, la **Parte 21 (multidioma)**.
 - [ ] ¿Cada página pasa la pregunta "¿podría ser de cualquier otra empresa?" con un NO?
 - [ ] ¿El copy de cada página es específico del proyecto, sin relleno genérico?
+- [ ] ¿Se ha abierto la página real en el navegador, recorrido sus acciones principales y revisado capturas en móvil y escritorio?
+- [ ] ¿Los problemas visuales se han corregido y vuelto a comprobar contra el sistema de diseño, incluidos foco, error, carga y contenido largo?
 
 **8. Accesibilidad, rendimiento, seguridad, SEO y analítica**
 Pasada de las Partes 9, 10, 11, 12 y 19 (accesibilidad, rendimiento, seguridad, SEO y analítica) sobre el resultado ya construido.
@@ -390,6 +416,8 @@ Antes de dar un proyecto por terminado, repasar:
 - [ ] ¿Tiene todos los elementos de profesionalismo (Parte 14)?
 - [ ] ¿Los estados límite (vacío, error, carga) están diseñados, no improvisados?
 - [ ] ¿SEO básico cubierto en todas las páginas?
+- [ ] ¿Está preparado el seguimiento de descubrimiento e indexación de las páginas públicas tras publicar (Parte 12)?
+- [ ] Si hay demos, animaciones o mascotas, ¿se han comprobado su peso, comportamiento móvil, alternativa estática y movimiento reducido (Partes 8-10)?
 - [ ] ¿Formularios y accesos protegidos (Parte 11)?
 - [ ] ¿La voz de marca es la misma en errores, confirmaciones y emails automáticos (Parte 18)?
 - [ ] ¿Los eventos de conversión se pueden medir desde el primer día (Parte 19)?
@@ -440,6 +468,13 @@ Sin definir qué se mide, es imposible saber si el sitio cumple su objetivo (Par
 - Diferenciar métricas de vanidad (visitas totales) de métricas de negocio (conversiones, leads reales).
 - Si el proyecto lo requiere, contemplar el consentimiento de medición dentro del banner de cookies (Parte 14), no como algo aparte.
 - No es necesario elegir aquí la herramienta concreta de analítica (es una decisión técnica), pero sí dejar la estructura del sitio preparada para que cualquier herramienta pueda medir los eventos clave sin rehacer nada.
+
+### Antes de concluir que la web no tiene visitas
+
+- Validar la medición con una visita y una conversión de prueba identificables, verificando que llegan a los informes y que un mismo evento no se registra dos veces.
+- Comprobar el comportamiento de la medición según las opciones de consentimiento aplicables; no interpretar las visitas medidas como un recuento completo de todos los usuarios.
+- Contrastar las visitas y conversiones con los datos de impresiones, clics y estado de indexación de la consola del buscador. Distinguir entre un fallo del medidor, una página aún no indexada y contenido que no atrae búsquedas.
+- Registrar la fecha de lanzamiento, el periodo observado y las incidencias pendientes para poder comparar resultados sobre una base conocida.
 
 ---
 
@@ -639,6 +674,37 @@ El ecosistema de plugins de Codex está más orientado a integraciones de herram
 
 ### Recomendación mínima para arrancar
 Para empezar un proyecto con este documento: `frontend-design` (si se usa Claude Code) + Playwright MCP (verificación visual, Partes 15 y 17) + Context7 (evitar sintaxis desactualizada). El resto se añade según necesidad real del proyecto, no por defecto.
+
+### Recursos incorporados desde los vídeos: diseño y comprobación web
+
+Selección del 27 de octubre de 2026. Las ideas se integran en las Partes 6, 8, 12, 15, 16 y 19; los nombres de herramientas se mantienen aquí para conservar el carácter agnóstico del cuerpo de la guía. No se ha instalado ni probado ninguna herramienta como parte de esta revisión.
+
+| Recurso | Aplicación en una web | Estado de la referencia |
+|---|---|---|
+| Taste Skill | Criterios visuales para orientar al agente antes de construir la interfaz. | Nombre mencionado en el vídeo 9; repositorio y versión exactos pendientes de identificar. |
+| Guías de diseño web | Auditar lo construido contra criterios explícitos de diseño y accesibilidad. | Denominación del vídeo 9; no identifica inequívocamente una skill. Aplicar mientras tanto las checklists de esta guía. |
+| Awesome Design | Referencias de tipografía, color, espaciado y componentes. | Nombre del vídeo 9; colección exacta y licencias pendientes de comprobar. |
+| Image to Code | Usar capturas como referencia de composición y convertirlas en una interfaz adaptada al proyecto. | Nombre del vídeo 9; no se ha identificado una implementación concreta. Una captura no especifica interacciones ni responsive. |
+| Playwright CLI | Navegar, ejecutar acciones y capturar el resultado para revisar y corregir la interfaz. | Existe un [repositorio oficial de Microsoft](https://github.com/microsoft/playwright-cli). Es una alternativa de acceso por línea de comandos; no es el mismo paquete que Playwright MCP, ya incluido en este anexo. Elegir según el entorno y comprobar el resultado real. |
+| Huashu Motion | Preparar animaciones o demos de producto que después puedan incorporarse a una web. | [README del proyecto](https://github.com/alchaincyf/huashu-motion/blob/main/README.en.md) consultado: creación mediante código y revisión por fotograma. Validar requisitos y compatibilidad en el equipo antes de adoptarlo; exportar una demo no implementa una interfaz interactiva. |
+
+**Mascotas y recursos animados (vídeo 10):** el creador describe un flujo con ChatGPT para el personaje, Artlist y Kling para animarlo, y Claude Code para preparar los archivos. Se incorpora la idea de producir un recurso propio e integrarlo con los controles de la Parte 8, no una receta de instalación. El prompt exacto no se recuperó y los costes, formatos, licencias y compatibilidad de ese flujo no se han validado. La mascota es un recurso opcional de marca.
+
+### Servicios y fuentes para SEO y medición
+
+- **Google Search Console:** inspección de URLs, seguimiento de indexación y envío de sitemap. La [documentación sobre solicitudes de rastreo](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl) aclara que solicitarlo no garantiza aparecer en resultados.
+- **robots.txt y noindex:** la [documentación de Google sobre exclusión del índice](https://developers.google.com/search/docs/crawling-indexing/block-indexing) explica que el robot necesita poder acceder a la página para leer su regla noindex. El contenido privado requiere control de acceso.
+- **Perfil de Empresa de Google (antes Google My Business):** solo para negocios que cumplan sus [criterios de elegibilidad](https://support.google.com/business/answer/13763036?hl=es); no es un paso obligatorio para toda web ni para negocios exclusivamente online.
+- **Analytics o una alternativa adecuada al proyecto:** el vídeo 7 menciona Analytics. La guía mantiene abierta la elección del producto y exige comprobar visitas y conversiones reales de prueba, según la Parte 19.
+
+### Procedencia y alcance de esta incorporación
+
+- [Vídeo 3: animaciones con Huashu Motion](https://vm.tiktok.com/ZN8DxCSrJ/): incorporado como recurso opcional para demos y animaciones web.
+- [Vídeo 7: comprobaciones de una web sin visitas](https://vm.tiktok.com/ZGdCbEyrp/): incorporado a SEO y analítica, matizando indexación, títulos y elegibilidad de la ficha local.
+- [Vídeo 9: recursos de diseño para agentes](https://vm.tiktok.com/ZGdCaaujs/): incorporado al flujo de referencias, auditoría y revisión en navegador; nombres ambiguos marcados como pendientes.
+- [Vídeo 10: mascota para una aplicación](https://vm.tiktok.com/ZGdCLP7y1/): incorporado únicamente lo transferible a identidad y recursos visuales de una web.
+
+Se dejan fuera de esta guía los vídeos 1 y 2 (edición y colecciones generales de vídeos), 4 (certificaciones y empleo), 5 (plugins de gestión empresarial), 6 (utilidades de Windows) y 8 (gestión editorial de Instagram). No describen directamente la construcción o validación de una web; siguen disponibles en el lote original para otras guías.
 
 ---
 
@@ -860,6 +926,7 @@ protección de consumidores y usuarios.
 
 ## Historial de cambios
 
+- **1.3** (2026-10-27): incorporado contenido web de los vídeos 3, 7, 9 y 10: referencias visuales y auditoría de interfaces (Parte 6), demos y mascotas opcionales (Parte 8), descubrimiento e indexación tras el lanzamiento (Parte 12), revisión en navegador (Partes 15-16) y validación de medición (Parte 19). Anexo A ampliado con procedencia, Playwright CLI, Huashu Motion y recursos pendientes de identificar; diferenciados rastreo e indexación y matizada la elegibilidad de fichas locales. Sin cambios en la numeración de partes.
 - **1.2** (2026-10-03): nueva Parte 21 (Sitios Multidioma); el Prompt Maestro pasa a ser la Parte 22. Añadidos umbrales medibles de rendimiento (Parte 10), Ley Europea de Accesibilidad (Partes 9 y 20), entregabilidad del correo, monitorización y renovación de HTTPS (Parte 17) y fecha de revisión en el Anexo A. Checklists de las Partes 15 y 16 actualizados. Añadido README al repositorio.
 - **1.1** (2026-10-03): corregidas las anclas del índice para GitHub, la numeración de las subsecciones del Prompt Maestro (entonces Parte 21) y la referencia al banner de cookies del Anexo B3 (Parte 14). Ampliados el proceso de la Parte 15 y el checklist de la Parte 16 para cubrir seguridad, voz de marca, analítica y e-commerce.
 - **1.0**: versión inicial.
