@@ -1,6 +1,6 @@
 # 📘 Documento Maestro para la Creación de Sitios Web Profesionales
 
-> **Versión:** 1.3
+> **Versión:** 1.4
 > **Propósito:** Este documento es una guía viva, agnóstica de tecnología, pensada para dar a cualquier agente de IA (o a cualquier diseñador/desarrollador) el contexto necesario para construir un sitio web profesional, con identidad propia y sin aspecto de "hecho a medias con IA".
 
 ---
@@ -255,6 +255,7 @@ A partir de ahí se define el sistema de diseño (Parte 6), pero siempre derivad
 ## PARTE 10 — Rendimiento y Optimización (principios generales)
 
 - Los recursos (imágenes, fuentes, scripts) deben cargarse de forma optimizada para el peso final, sin bloquear la visualización del contenido principal.
+- **Imágenes comprimidas y dimensionadas para su uso real**: evitar servir originales enormes para miniaturas; comprobar que la compresión conserva la calidad visual y que se entrega una resolución adecuada en móvil.
 - Priorizar que el contenido visible al entrar se muestre lo antes posible.
 - Evitar recursos innecesarios que no aporten valor real a la experiencia.
 - Diseñar pensando en conexiones no siempre óptimas (no asumir banda ancha ilimitada).
@@ -284,8 +285,14 @@ Principios generales de seguridad aplicables a cualquier proyecto, sea cual sea 
 - **Riesgos de inyección** (de código, de comandos, de contenido malicioso): cualquier campo de entrada del usuario es una superficie de ataque potencial y debe tratarse con desconfianza por defecto, nunca asumiendo que el contenido introducido es seguro tal cual.
 - **Protección frente a spam y bots** en formularios públicos (contacto, comentarios, registro): sin ninguna medida, es habitual que un sitio recién publicado empiece a recibir spam automatizado en cuestión de días.
 - **Protección frente a fuerza bruta** en cualquier punto de acceso con autenticación (login, áreas privadas, paneles de administración): limitar los intentos repetidos de acceso es un mínimo, no un extra.
+- **Verificación en dos pasos (2FA)** para cuentas de administración y accesos sensibles, con códigos de recuperación guardados de forma segura y un procedimiento de recuperación probado.
+- **Cortafuegos y filtrado de ataques**: configurar las reglas de red y, cuando la exposición de la aplicación lo requiera, un cortafuegos de aplicaciones web (WAF). Comprobar que el filtrado no impide formularios, pagos o accesos legítimos; complementa la seguridad del código.
 - **Gestión de sesiones y accesos**: si el sitio tiene login o áreas privadas, el acceso debe estar realmente restringido y verificado, no solo oculto de la navegación pública.
 - **Mantenimiento y actualización**: cualquier componente, librería o plugin usado en el proyecto es una puerta de entrada potencial si queda desactualizado; debe preverse revisión periódica, no un "se instala y se olvida".
+- **Componentes de procedencia fiable**: usar fuentes oficiales o proveedores verificables, evitar versiones pirateadas o manipuladas y retirar extensiones que ya no se utilicen.
+- **Escaneo y alertas de seguridad**: programar comprobaciones de vulnerabilidades y, cuando se tenga acceso a los archivos, de malware e integridad. En sitios con CMS y plugins, establecer una revisión automatizada diaria como referencia, ajustada al riesgo y al servicio disponible. Asignar una persona que revise las alertas y actúe; un escaneo sin hallazgos no garantiza ausencia de ataques.
+- **Copias automáticas fuera del hosting**: incluir archivos, datos y configuración necesarios para recuperar el servicio, con acceso restringido, versiones y frecuencia acorde a la pérdida de datos tolerable. Probar la restauración en un entorno separado y comprobar los avisos de fallo; una copia guardada solo en el mismo servidor no cubre su pérdida.
+- **Acceso de administración con exposición reducida**: restringirlo cuando sea viable. Cambiar la URL habitual de acceso puede reducir ruido automatizado, pero es un refuerzo opcional que no sustituye autenticación, 2FA, actualizaciones ni límites de intentos. Comprobar que cualquier cambio conserva el acceso y la recuperación.
 - **Principio de mínima exposición**: no dejar visible ni accesible públicamente información sensible (rutas internas, mensajes de error con detalle técnico, datos de configuración).
 - Esto se suma a lo ya exigido en la Parte 17 (Producción): HTTPS, ausencia de errores técnicos visibles y posibilidad real de revertir cambios.
 
@@ -335,6 +342,7 @@ Un sitio no está "completo" profesionalmente si le falta alguno de estos elemen
 - **Banner de cookies funcional**, no solo decorativo: debe permitir aceptar/rechazar de forma clara (no ocultar el rechazo detrás de varios clics), y bloquear cookies no esenciales hasta que haya consentimiento.
 - **Recordatorio de cumplimiento normativo según la región del proyecto** (ej: RGPD en la UE, u otras normativas locales de protección de datos): no es necesario resolver el detalle legal en el propio diseño, pero sí dejar la estructura preparada (textos legales, consentimiento, gestión de datos de formularios) para que un profesional legal pueda revisarlo sin partir de cero. Ver Anexo B para plantillas base de partida.
 - **Página o sección de contacto** clara y con múltiples vías si es posible.
+- **Botón de mensajería visible si forma parte del canal comercial elegido**: comprobar que abre el contacto correcto en móvil y escritorio, que tiene nombre accesible y que no tapa contenido, controles ni avisos. Publicarlo solo si el negocio puede atender ese canal; no es obligatorio para toda web. Ver el ejemplo de WhatsApp en el Anexo A.
 - **Página de error 404 diseñada** (no la del servidor por defecto), con salida clara hacia el sitio.
 - **Favicon y metadatos de marca** (imagen al compartir el enlace, título de pestaña coherente).
 - **Consistencia de marca en todos los puntos de contacto**: emails automáticos, mensajes de confirmación, etc., si el proyecto los incluye.
@@ -406,6 +414,8 @@ Revisión completa con el **Checklist de Calidad (Parte 16)** y los **Requisitos
 
 Antes de dar un proyecto por terminado, repasar:
 
+La revisión cubre presentación, funcionamiento y captación comercial. En los puntos condicionales, registrar «no aplica» con el motivo: una ficha local, un canal de mensajería, ciertos datos estructurados o una herramienta de analítica concreta no son requisitos universales. Las obligaciones legales se determinan según la actividad, el tratamiento de datos y la jurisdicción del proyecto.
+
 - [ ] ¿Tiene un elemento visual de identidad propio, reconocible?
 - [ ] ¿Pasaría la pregunta "¿podría ser de cualquier otra empresa?" con un NO rotundo?
 - [ ] ¿Todos los textos son específicos del proyecto, sin relleno genérico?
@@ -413,12 +423,17 @@ Antes de dar un proyecto por terminado, repasar:
 - [ ] ¿Se ve y funciona bien en móvil, tablet y escritorio?
 - [ ] ¿Cumple contraste y accesibilidad básica, y la Ley Europea de Accesibilidad si el proyecto está obligado (Parte 9)?
 - [ ] ¿Cumple los umbrales de rendimiento en móvil (LCP, INP y CLS, Parte 10)?
+- [ ] ¿Las imágenes están comprimidas, tienen dimensiones adecuadas y textos alternativos cuando aportan significado (Partes 9-10)?
 - [ ] ¿Tiene todos los elementos de profesionalismo (Parte 14)?
 - [ ] ¿Los estados límite (vacío, error, carga) están diseñados, no improvisados?
 - [ ] ¿SEO básico cubierto en todas las páginas?
+- [ ] ¿Los datos estructurados aplicables reflejan contenido real y se han validado? Si corresponde una ficha local, ¿sus datos coinciden con la web (Parte 12)?
+- [ ] Si se ofrece mensajería comercial, ¿el botón es visible, funciona y no tapa otros elementos (Parte 14)?
 - [ ] ¿Está preparado el seguimiento de descubrimiento e indexación de las páginas públicas tras publicar (Parte 12)?
 - [ ] Si hay demos, animaciones o mascotas, ¿se han comprobado su peso, comportamiento móvil, alternativa estática y movimiento reducido (Partes 8-10)?
 - [ ] ¿Formularios y accesos protegidos (Parte 11)?
+- [ ] ¿Están configurados el filtrado de ataques necesario, los límites de intentos y el segundo factor en administración (Parte 11)?
+- [ ] ¿Hay responsable de actualizaciones y alertas de seguridad, componentes de origen fiable y copias automáticas externas cuya restauración se haya probado (Parte 11)?
 - [ ] ¿La voz de marca es la misma en errores, confirmaciones y emails automáticos (Parte 18)?
 - [ ] ¿Los eventos de conversión se pueden medir desde el primer día (Parte 19)?
 - [ ] Si es multidioma, ¿cada idioma está completo, revisado y bien enlazado entre versiones (Parte 21)?
@@ -431,6 +446,7 @@ Antes de dar un proyecto por terminado, repasar:
 A diferencia del resto del documento (que en su mayoría implica decisiones de diseño/identidad), esto son **mínimos no negociables**. Da igual el tipo de proyecto, el estilo o la identidad elegida: sin esto, el sitio no está listo para publicarse.
 
 - **Conexión segura (HTTPS)** en todo el sitio, sin excepción y sin contenido mixto (recursos servidos de forma insegura).
+- **Redirección de HTTP a HTTPS** comprobada también en páginas interiores, manteniendo la ruta y los parámetros necesarios, sin bucles ni saltos hacia versiones inseguras.
 - **Ningún enlace roto** ni página inacabada, vacía o "en construcción" accesible públicamente.
 - **Todos los formularios probados de extremo a extremo**: se envían correctamente, llegan a destino y el usuario recibe una confirmación real.
 - **Cero contenido de relleno/placeholder** en producción (Lorem ipsum, "texto de ejemplo", imágenes de marcador, datos ficticios de prueba).
@@ -440,7 +456,7 @@ A diferencia del resto del documento (que en su mayoría implica decisiones de d
 - **Favicon y metadatos básicos** (título, descripción, imagen para compartir) presentes y correctos en todas las páginas, no solo en la home.
 - **Datos de contacto y legales idénticos en todos los lugares donde aparecen** (footer, página de contacto, perfiles externos): cualquier inconsistencia (teléfono, horario, dirección) transmite falta de profesionalismo.
 - **Sin errores visibles** en consola ni fallos técnicos detectables por un usuario o un buscador.
-- **Posibilidad real de revertir a un estado anterior** antes de publicar cambios importantes (copia de seguridad o equivalente).
+- **Posibilidad real de revertir a un estado anterior** antes de publicar cambios importantes, con copias automáticas externas y restauración comprobada según la Parte 11. En un sitio estático, conservar también los recursos y la configuración necesarios para volver a desplegarlo.
 - **Correos del sitio que no acaben en spam**: los emails de formularios, confirmaciones y pedidos se envían desde el dominio propio, con los registros de autenticación del dominio configurados (SPF, DKIM y DMARC), y se comprueba que llegan a la bandeja de entrada de los principales proveedores, no solo que "se envían".
 - **Monitorización de disponibilidad activa**: aviso automático si el sitio deja de responder, para enterarse antes que los usuarios.
 - **Certificado HTTPS con renovación automática** (o aviso con antelación antes de que caduque): un certificado caducado muestra al visitante una advertencia de seguridad a pantalla completa.
@@ -697,6 +713,14 @@ Selección del 27 de octubre de 2026. Las ideas se integran en las Partes 6, 8, 
 - **Perfil de Empresa de Google (antes Google My Business):** solo para negocios que cumplan sus [criterios de elegibilidad](https://support.google.com/business/answer/13763036?hl=es); no es un paso obligatorio para toda web ni para negocios exclusivamente online.
 - **Analytics o una alternativa adecuada al proyecto:** el vídeo 7 menciona Analytics. La guía mantiene abierta la elección del producto y exige comprobar visitas y conversiones reales de prueba, según la Parte 19.
 
+### Ejemplos para contacto y seguridad operativa
+
+Incorporación del 14 de noviembre de 2026 a partir de las dos listas facilitadas por el usuario (revisión previa al lanzamiento y seguridad). Se añade lo que faltaba y se mantienen los puntos ya cubiertos en sus partes correspondientes; no se ha facilitado un enlace al vídeo de estas listas.
+
+- **WhatsApp:** opción de contacto comercial de la Parte 14 cuando el negocio lo utilice y pueda atenderlo. Validar el número con prefijo internacional y el destino del enlace en móvil y escritorio.
+- **reCAPTCHA:** una opción para la protección antispam de la Parte 11, junto con otras medidas adecuadas al proyecto. Si se integra, [validar la respuesta en el servidor](https://developers.google.com/recaptcha/docs/verify); mostrar el componente en el navegador no basta. Comprobar accesibilidad, privacidad y funcionamiento del formulario ante errores o indisponibilidad del proveedor.
+- **WordPress:** mantener actualizados el núcleo, los plugins y el tema, usar distribuciones oficiales o de proveedores fiables y evitar plugins o temas piratas (*nulled*). Programar revisión diaria de seguridad y alertas según la Parte 11; incluir archivos y base de datos en las copias automáticas externas y probar su restauración. Aplicar también filtrado de ataques, límites de intentos y 2FA en administración. Cambiar la URL de acceso es opcional y debe probarse con los plugins y los flujos de recuperación del sitio. Referencias: [seguridad de WordPress](https://developer.wordpress.org/advanced-administration/security/hardening/) y [copias de seguridad](https://developer.wordpress.org/advanced-administration/security/backup/).
+
 ### Procedencia y alcance de esta incorporación
 
 - [Vídeo 3: animaciones con Huashu Motion](https://vm.tiktok.com/ZN8DxCSrJ/): incorporado como recurso opcional para demos y animaciones web.
@@ -926,6 +950,7 @@ protección de consumidores y usuarios.
 
 ## Historial de cambios
 
+- **1.4** (2026-11-14): revisadas las listas aportadas de veinte comprobaciones de lanzamiento y diez medidas de seguridad, sin duplicar los requisitos ya cubiertos. Añadidas compresión explícita de imágenes, mensajería comercial opcional, redirección a HTTPS, filtrado de ataques, 2FA, escaneos y alertas, componentes fiables, copias automáticas externas y restauración probada. Ampliado el checklist final y añadidos ejemplos de WhatsApp, reCAPTCHA y mantenimiento de WordPress en el Anexo A; matizado el alcance de cambiar la URL de administración y de los requisitos dependientes del proyecto.
 - **1.3** (2026-10-27): incorporado contenido web de los vídeos 3, 7, 9 y 10: referencias visuales y auditoría de interfaces (Parte 6), demos y mascotas opcionales (Parte 8), descubrimiento e indexación tras el lanzamiento (Parte 12), revisión en navegador (Partes 15-16) y validación de medición (Parte 19). Anexo A ampliado con procedencia, Playwright CLI, Huashu Motion y recursos pendientes de identificar; diferenciados rastreo e indexación y matizada la elegibilidad de fichas locales. Sin cambios en la numeración de partes.
 - **1.2** (2026-10-03): nueva Parte 21 (Sitios Multidioma); el Prompt Maestro pasa a ser la Parte 22. Añadidos umbrales medibles de rendimiento (Parte 10), Ley Europea de Accesibilidad (Partes 9 y 20), entregabilidad del correo, monitorización y renovación de HTTPS (Parte 17) y fecha de revisión en el Anexo A. Checklists de las Partes 15 y 16 actualizados. Añadido README al repositorio.
 - **1.1** (2026-10-03): corregidas las anclas del índice para GitHub, la numeración de las subsecciones del Prompt Maestro (entonces Parte 21) y la referencia al banner de cookies del Anexo B3 (Parte 14). Ampliados el proceso de la Parte 15 y el checklist de la Parte 16 para cubrir seguridad, voz de marca, analítica y e-commerce.
