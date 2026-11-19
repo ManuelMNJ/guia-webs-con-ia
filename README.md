@@ -10,6 +10,7 @@ El documento completo está en [`guia-maestra-webs.md`](guia-maestra-webs.md).
 - **Construcción:** arquitectura de la información, sistema de diseño, contenido, UX, responsive y sitios multidioma.
 - **Calidad técnica:** accesibilidad (incluida la Ley Europea de Accesibilidad), rendimiento con umbrales medibles, seguridad, SEO y analítica.
 - **Lanzamiento:** elementos de profesionalismo, checklist final de calidad y requisitos obligatorios para salir a producción.
+- **Trabajo con IA y operación:** organización del proyecto, revisión del código y del contenido SEO, integraciones, automatizaciones, costes y seguimiento de errores.
 - **Extras:** consideraciones de e-commerce, prompt maestro para arrancar proyectos, herramientas para Claude Code y Codex, y plantillas legales base (España/UE).
 
 ## Cómo usarla con un agente de IA

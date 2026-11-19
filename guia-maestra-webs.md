@@ -1,6 +1,6 @@
 # 📘 Documento Maestro para la Creación de Sitios Web Profesionales
 
-> **Versión:** 1.4
+> **Versión:** 1.5
 > **Propósito:** Este documento es una guía viva, agnóstica de tecnología, pensada para dar a cualquier agente de IA (o a cualquier diseñador/desarrollador) el contexto necesario para construir un sitio web profesional, con identidad propia y sin aspecto de "hecho a medias con IA".
 
 ---
@@ -209,6 +209,13 @@ A partir de ahí se define el sistema de diseño (Parte 6), pero siempre derivad
 - **Sección de FAQs**: resuelve objeciones y dudas frecuentes antes de que el usuario tenga que preguntar, y además ayuda al SEO.
 - **Casos de estudio o ejemplos de resultados reales** cuando el proyecto lo permita: son mucho más persuasivos que las afirmaciones genéricas de la Parte 2.
 
+### Contenido SEO asistido o automatizado
+
+- Partir de preguntas reales del público y datos de búsqueda cuando estén disponibles. Definir la intención, el valor propio que aporta el artículo y su relación con un servicio o producto; no abrir un blog ni fijar una cuota de publicaciones por imitar otra web.
+- Preparar borradores y revisar antes de publicar: hechos, fuentes, experiencia propia, voz de marca, derechos de uso, enlaces y metadatos. Asignar una persona responsable de la aprobación y de corregir o retirar contenido desactualizado.
+- Evitar artículos repetitivos, páginas que compiten por la misma intención y publicación masiva sin valor añadido. La automatización debe ayudar a mantener contenido útil, no convertir el número de artículos en el objetivo. Ver la [orientación de Google sobre contenido generado con IA](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content).
+- Separar borrador, aprobación y publicación; comprobar después la URL pública y su indexación según la Parte 12. Medir consultas, clics y conversiones durante un periodo definido (Parte 19): una gráfica de impresiones no demuestra por sí sola que una herramienta haya causado una mejora comercial.
+
 ---
 
 ## PARTE 8 — UX, Interacción y Microinteracciones
@@ -220,6 +227,7 @@ A partir de ahí se define el sistema de diseño (Parte 6), pero siempre derivad
 - Estados de carga, vacío y error diseñados explícitamente (nunca dejarlos "en blanco" o por defecto del navegador).
 - Formularios: validación clara, mensajes de error específicos y útiles, no genéricos.
 - Recorrido de usuario sin fricciones ni callejones sin salida (todo enlace lleva a algo, todo botón hace algo).
+- **Componentes nativos y compatibilidad**: preferir capacidades de la plataforma cuando cubran la necesidad y simplifiquen el mantenimiento. Revisar soporte en los navegadores objetivo y prever una alternativa cuando falte; usar una API reciente no garantiza por sí solo accesibilidad. Comprobar teclado, foco, cierre y retorno al elemento que abrió un diálogo o desplegable. Referencias concretas en el Anexo A.
 
 ### Animaciones, demos y mascotas cuando aporten valor
 
@@ -279,7 +287,7 @@ A partir de ahí se define el sistema de diseño (Parte 6), pero siempre derivad
 
 ## PARTE 11 — Seguridad
 
-Principios generales de seguridad aplicables a cualquier proyecto, sea cual sea la tecnología. Esta parte no detalla cómo mitigar cada riesgo a nivel técnico (eso depende de la implementación concreta), sino qué debe tenerse en cuenta siempre al diseñar y construir el sitio.
+Principios generales de seguridad aplicables a cualquier proyecto, sea cual sea la tecnología. Incluye criterios de revisión; la implementación concreta depende de la arquitectura. El código generado por IA debe pasar las mismas comprobaciones que cualquier otro código.
 
 - **Protección de datos en formularios**: cualquier dato que el usuario introduzca (contacto, login, pagos) debe transmitirse y almacenarse de forma segura, y solo debe pedirse la información realmente necesaria.
 - **Riesgos de inyección** (de código, de comandos, de contenido malicioso): cualquier campo de entrada del usuario es una superficie de ataque potencial y debe tratarse con desconfianza por defecto, nunca asumiendo que el contenido introducido es seguro tal cual.
@@ -295,6 +303,17 @@ Principios generales de seguridad aplicables a cualquier proyecto, sea cual sea 
 - **Acceso de administración con exposición reducida**: restringirlo cuando sea viable. Cambiar la URL habitual de acceso puede reducir ruido automatizado, pero es un refuerzo opcional que no sustituye autenticación, 2FA, actualizaciones ni límites de intentos. Comprobar que cualquier cambio conserva el acceso y la recuperación.
 - **Principio de mínima exposición**: no dejar visible ni accesible públicamente información sensible (rutas internas, mensajes de error con detalle técnico, datos de configuración).
 - Esto se suma a lo ya exigido en la Parte 17 (Producción): HTTPS, ausencia de errores técnicos visibles y posibilidad real de revertir cambios.
+
+### Revisión del código y la configuración antes de publicar
+
+- **Secretos fuera del repositorio y del navegador**: no publicar archivos de configuración con credenciales, claves privadas ni tokens en código, paquetes descargables o registros. Excluir un archivo del control de versiones no elimina exposiciones anteriores: revocar o rotar cualquier secreto filtrado. Distinguir claves públicas diseñadas para el cliente de credenciales privilegiadas; las públicas requieren las restricciones y permisos previstos por el proveedor.
+- **Entradas y consultas**: validar datos en el servidor, utilizar consultas parametrizadas y evitar concatenar entradas en instrucciones de base de datos. Para mostrar contenido, aplicar escape según el contexto y sanear el HTML permitido con una solución mantenida; no interpretar entradas arbitrarias como HTML ejecutable.
+- **Autenticación y autorización**: comprobar en el servidor tanto la identidad como el permiso sobre cada operación y recurso, incluidos paneles y APIs. Probar accesos sin sesión y con otra cuenta o rol; ocultar un botón no impide llamar a su endpoint.
+- **Contraseñas**: si se gestionan directamente, guardarlas con un hash adaptativo específico para contraseñas y sal única mediante una biblioteca mantenida; nunca en texto plano ni con cifrado reversible. Admitir contraseñas largas, bloquear las habituales o comprometidas y verificar la política en el servidor. Si se delega la autenticación, comprobar también la configuración del proveedor.
+- **Sesiones y tokens**: evitar identificadores de sesión y credenciales persistentes en almacenamiento del navegador accesible a scripts. Evaluar cookies seguras no accesibles desde scripts y la protección frente a peticiones entre sitios cuando la arquitectura lo permita; definir caducidad, revocación y cierre de sesión. No cambiar el almacenamiento sin revisar el flujo de autenticación completo.
+- **Permisos entre orígenes**: permitir solo los orígenes, métodos y cabeceras necesarios. Una API pública sin credenciales puede requerir una política abierta; los endpoints privados necesitan autorización independiente. La política del navegador entre orígenes no sustituye el control de acceso del servidor.
+
+Fuentes técnicas y ejemplos en el Anexo A. Estos controles completan los principios anteriores; una revisión automática sin hallazgos no constituye una garantía de seguridad.
 
 ---
 
@@ -408,6 +427,20 @@ Pasada de las Partes 9, 10, 11, 12 y 19 (accesibilidad, rendimiento, seguridad, 
 **9. Revisión final**
 Revisión completa con el **Checklist de Calidad (Parte 16)** y los **Requisitos de Producción (Parte 17)**.
 
+### Organización del proyecto y contexto del agente
+
+- Mantener una estructura que exprese responsabilidades: interfaz, reglas de negocio, acceso a datos e integraciones, cuando existan. Usar nombres descriptivos y seguir las convenciones del proyecto; evitar archivos genéricos que mezclen funciones. Un sitio pequeño no necesita capas adicionales sin una necesidad real.
+- Documentar en el repositorio un mapa breve de carpetas, decisiones de arquitectura, límites entre cliente y servidor y comandos reales de ejecución y comprobación. Indicar dónde deben ir cambios nuevos y cómo se configura el entorno con valores de ejemplo sin secretos.
+- Dar a cada tarea un alcance, criterios de aceptación y una forma de verificar el resultado. Revisar el diff y ejecutar las comprobaciones relevantes; una segunda revisión, humana o con otro modelo, complementa las pruebas y debe justificar sus hallazgos con evidencia.
+- Al cambiar de modelo o herramienta, revisar instrucciones y prompts heredados: conservar requisitos del producto y retirar restricciones que ya no tengan sentido solo tras comparar resultados con tareas representativas. Revisar las modificaciones propuestas; no asumir mejoras de calidad ni ahorro de tokens por el nombre del modelo.
+
+### Integraciones y automatizaciones con alcance definido
+
+- Elegir integraciones a partir de una necesidad concreta, el acceso que requieren y quién las mantendrá. Reutilizar capacidades existentes antes de añadir proveedores que dupliquen autenticación, datos o medición.
+- Conceder permisos mínimos, separar pruebas y producción y guardar credenciales fuera del código. Revisar qué datos se envían a cada servicio, cómo se revoca el acceso y qué ocurre cuando no responde.
+- Definir cuándo una automatización prepara un borrador y cuándo puede publicar, enviar comunicaciones o ejecutar acciones de negocio. Mantener aprobación humana donde se haya acordado y registrar el resultado; controlar reintentos para no duplicar publicaciones, mensajes o cobros.
+- Antes de adoptar un conjunto de servicios, calcular el coste total con volumen esperado: dominio, hosting, almacenamiento, tráfico, correo, uso de IA, comisiones e impuestos aplicables. Anotar límites de planes gratuitos, alertas de consumo, responsable de facturación y una vía de exportación de los datos; una cifra promocional no es un presupuesto validado.
+
 ---
 
 ## PARTE 16 — Checklist Final de Calidad
@@ -432,10 +465,13 @@ La revisión cubre presentación, funcionamiento y captación comercial. En los 
 - [ ] ¿Está preparado el seguimiento de descubrimiento e indexación de las páginas públicas tras publicar (Parte 12)?
 - [ ] Si hay demos, animaciones o mascotas, ¿se han comprobado su peso, comportamiento móvil, alternativa estática y movimiento reducido (Partes 8-10)?
 - [ ] ¿Formularios y accesos protegidos (Parte 11)?
+- [ ] ¿Se ha revisado la ausencia de secretos expuestos y, si hay cuentas o datos privados, probado autorización, sesiones y tratamiento seguro de entradas (Parte 11)?
 - [ ] ¿Están configurados el filtrado de ataques necesario, los límites de intentos y el segundo factor en administración (Parte 11)?
 - [ ] ¿Hay responsable de actualizaciones y alertas de seguridad, componentes de origen fiable y copias automáticas externas cuya restauración se haya probado (Parte 11)?
 - [ ] ¿La voz de marca es la misma en errores, confirmaciones y emails automáticos (Parte 18)?
 - [ ] ¿Los eventos de conversión se pueden medir desde el primer día (Parte 19)?
+- [ ] Si hay contenido o acciones automatizadas, ¿están definidos revisión, permisos, comprobación del resultado y control de duplicados (Partes 7 y 15)?
+- [ ] ¿Se han documentado ejecución, mantenimiento, costes e integraciones, con alertas y una persona responsable (Partes 15 y 17)?
 - [ ] Si es multidioma, ¿cada idioma está completo, revisado y bien enlazado entre versiones (Parte 21)?
 - [ ] ¿Cumple todos los requisitos obligatorios de producción (Parte 17)?
 
@@ -459,6 +495,7 @@ A diferencia del resto del documento (que en su mayoría implica decisiones de d
 - **Posibilidad real de revertir a un estado anterior** antes de publicar cambios importantes, con copias automáticas externas y restauración comprobada según la Parte 11. En un sitio estático, conservar también los recursos y la configuración necesarios para volver a desplegarlo.
 - **Correos del sitio que no acaben en spam**: los emails de formularios, confirmaciones y pedidos se envían desde el dominio propio, con los registros de autenticación del dominio configurados (SPF, DKIM y DMARC), y se comprueba que llegan a la bandeja de entrada de los principales proveedores, no solo que "se envían".
 - **Monitorización de disponibilidad activa**: aviso automático si el sitio deja de responder, para enterarse antes que los usuarios.
+- **Seguimiento de errores de producción**, cuando haya lógica de aplicación o integraciones: registrar fallos con contexto suficiente para investigarlos, asociarlos a la versión desplegada y avisar al responsable. Excluir contraseñas, tokens y datos personales innecesarios de los registros; comprobar que una alerta de prueba llega. La disponibilidad, los errores y las conversiones responden a preguntas diferentes.
 - **Certificado HTTPS con renovación automática** (o aviso con antelación antes de que caduque): un certificado caducado muestra al visitante una advertencia de seguridad a pantalla completa.
 
 ---
@@ -721,7 +758,28 @@ Incorporación del 14 de noviembre de 2026 a partir de las dos listas facilitada
 - **reCAPTCHA:** una opción para la protección antispam de la Parte 11, junto con otras medidas adecuadas al proyecto. Si se integra, [validar la respuesta en el servidor](https://developers.google.com/recaptcha/docs/verify); mostrar el componente en el navegador no basta. Comprobar accesibilidad, privacidad y funcionamiento del formulario ante errores o indisponibilidad del proveedor.
 - **WordPress:** mantener actualizados el núcleo, los plugins y el tema, usar distribuciones oficiales o de proveedores fiables y evitar plugins o temas piratas (*nulled*). Programar revisión diaria de seguridad y alertas según la Parte 11; incluir archivos y base de datos en las copias automáticas externas y probar su restauración. Aplicar también filtrado de ataques, límites de intentos y 2FA en administración. Cambiar la URL de acceso es opcional y debe probarse con los plugins y los flujos de recuperación del sitio. Referencias: [seguridad de WordPress](https://developer.wordpress.org/advanced-administration/security/hardening/) y [copias de seguridad](https://developer.wordpress.org/advanced-administration/security/backup/).
 
-### Procedencia y alcance de esta incorporación
+### Fuentes y recursos del lote de doce vídeos (noviembre de 2026)
+
+Revisión del 19 de noviembre de 2026 a partir del texto facilitado por el usuario, no de una reproducción independiente de los vídeos. La numeración de esta sección corresponde a ese lote de doce elementos y es distinta del lote de octubre citado más abajo. No se han instalado conectores ni probado los servicios anunciados.
+
+| Vídeos del lote | Aportación y destino en la guía |
+|---|---|
+| 1 — BlogSEO y 3 — Kujira | Flujo editorial SEO con revisión, comprobación de indexación y medición (Partes 7, 12 y 19). Los productos se conservan como referencias del texto aportado: no se han validado su integración, resultados ni disponibilidad actual. No se trasladan instrucciones de conexión ni cuotas de publicación como requisitos. |
+| 2 — Integraciones y 8 — Herramientas para una startup | Selección por necesidad, permisos, mantenimiento y coste total (Parte 15); seguimiento de errores (Parte 17). Figma, GitHub, Playwright y Context7 ya estaban contemplados en este anexo. El resto del mapa puede servir para comparar proveedores, no como lista de servicios que haya que contratar. |
+| 4 — Arquitectura del proyecto | Nombres, responsabilidades y documentación que ayudan a orientar al agente (Parte 15), sin imponer carpetas ni lenguajes del ejemplo. |
+| 5 — Revisión con otro modelo y 7 — Auditoría de prompts | Revisión independiente y evaluación de instrucciones al cambiar de modelo (Parte 15). El plugin citado como `codex-plugin-cc`, sus comandos y `/claude-api prompt-audit` quedan sin verificar; no se incluyen como instrucciones operativas ni se asume el ahorro anunciado. |
+| 6 — Seguridad del código generado | Controles explícitos de secretos, consultas, HTML, contraseñas, sesiones, autorización y permisos entre orígenes (Parte 11). El material solo permite recuperar nueve fallos; no se presenta como la lista completa de veinte. |
+| 9 — Automatización de marketing | Separación entre borrador y publicación, permisos, aprobación y control de reintentos (Parte 15). No se incorpora una arquitectura de siete agentes como requisito para una web. |
+| 10 — Prácticas web actuales | Preferencia por capacidades nativas y comprobación de compatibilidad (Parte 8). El paquete denominado Modern Web Guidance y su instalación no se han identificado; se usan las fuentes de plataforma indicadas abajo. |
+| 11 — OmniVoice y 12 — Ootto para Reels | Fuera del alcance principal de esta guía: producción de voz y gestión de Instagram. No se incorporan instrucciones, precios o promesas sin validar. Si sus recursos se integran después en una web, se aplican los controles de contenido, derechos, accesibilidad y rendimiento existentes. |
+
+**Documentación primaria consultada para los criterios añadidos:**
+
+- Seguridad: OWASP sobre [gestión de secretos](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html), [consultas parametrizadas](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html), [prevención de XSS](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html), [almacenamiento de contraseñas](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), [autenticación](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) y [almacenamiento del navegador y comunicación entre orígenes](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html). Como ejemplo técnico, las cookies de sesión suelen requerir `Secure`, `HttpOnly` y una política `SameSite` adecuada al flujo, además de protección CSRF donde corresponda; no basta con cambiar una opción de almacenamiento.
+- Contenido: [Google Search Central sobre IA generativa](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content), para revisar exactitud, calidad y relevancia, incluidos metadatos.
+- Plataforma web: [Baseline](https://web.dev/baseline) para consultar disponibilidad entre navegadores. Los ejemplos del vídeo (`dialog.showModal()`, CSS Grid y Popover API) deben evaluarse según su función y los dispositivos objetivo; Baseline no certifica la accesibilidad de una implementación.
+
+### Procedencia y alcance de la incorporación de octubre de 2026
 
 - [Vídeo 3: animaciones con Huashu Motion](https://vm.tiktok.com/ZN8DxCSrJ/): incorporado como recurso opcional para demos y animaciones web.
 - [Vídeo 7: comprobaciones de una web sin visitas](https://vm.tiktok.com/ZGdCbEyrp/): incorporado a SEO y analítica, matizando indexación, títulos y elegibilidad de la ficha local.
@@ -950,6 +1008,7 @@ protección de consumidores y usuarios.
 
 ## Historial de cambios
 
+- **1.5** (2026-11-19): incorporadas las aportaciones pertinentes del lote de doce vídeos: contenido SEO con revisión editorial (Parte 7), capacidades nativas y compatibilidad (Parte 8), controles de seguridad del código generado (Parte 11), organización del proyecto, revisión de prompts, integraciones, automatización y costes (Parte 15), checklist ampliado (Parte 16) y seguimiento de errores (Parte 17). Anexo A ampliado con trazabilidad del lote y fuentes primarias; herramientas, comandos, precios y resultados no verificados diferenciados de los criterios aplicables. Sin cambios en la numeración de partes.
 - **1.4** (2026-11-14): revisadas las listas aportadas de veinte comprobaciones de lanzamiento y diez medidas de seguridad, sin duplicar los requisitos ya cubiertos. Añadidas compresión explícita de imágenes, mensajería comercial opcional, redirección a HTTPS, filtrado de ataques, 2FA, escaneos y alertas, componentes fiables, copias automáticas externas y restauración probada. Ampliado el checklist final y añadidos ejemplos de WhatsApp, reCAPTCHA y mantenimiento de WordPress en el Anexo A; matizado el alcance de cambiar la URL de administración y de los requisitos dependientes del proyecto.
 - **1.3** (2026-10-27): incorporado contenido web de los vídeos 3, 7, 9 y 10: referencias visuales y auditoría de interfaces (Parte 6), demos y mascotas opcionales (Parte 8), descubrimiento e indexación tras el lanzamiento (Parte 12), revisión en navegador (Partes 15-16) y validación de medición (Parte 19). Anexo A ampliado con procedencia, Playwright CLI, Huashu Motion y recursos pendientes de identificar; diferenciados rastreo e indexación y matizada la elegibilidad de fichas locales. Sin cambios en la numeración de partes.
 - **1.2** (2026-10-03): nueva Parte 21 (Sitios Multidioma); el Prompt Maestro pasa a ser la Parte 22. Añadidos umbrales medibles de rendimiento (Parte 10), Ley Europea de Accesibilidad (Partes 9 y 20), entregabilidad del correo, monitorización y renovación de HTTPS (Parte 17) y fecha de revisión en el Anexo A. Checklists de las Partes 15 y 16 actualizados. Añadido README al repositorio.
