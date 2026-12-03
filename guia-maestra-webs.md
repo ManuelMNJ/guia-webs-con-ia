@@ -1,7 +1,13 @@
-# 📘 Documento Maestro para la Creación de Sitios Web Profesionales
+# Guía Maestra para Webs con IA
 
-> **Versión:** 1.5
-> **Propósito:** Este documento es una guía viva, agnóstica de tecnología, pensada para dar a cualquier agente de IA (o a cualquier diseñador/desarrollador) el contexto necesario para construir un sitio web profesional, con identidad propia y sin aspecto de "hecho a medias con IA".
+> **Versión:** 1.8
+> **Propósito:** Contexto para trabajar con un agente de IA al construir una demo, arrancar una web o revisar un proyecto existente. Incluye criterios de diseño, calidad técnica, publicación y pruebas aplicables a distintas tecnologías.
+> **Autor:** Manuel Ángel Nieto ([MiskDev](https://miskdev.com/)).
+> **Licencia:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). El repositorio incluye un [crédito que puedes copiar](LICENSE.md#crédito-sugerido).
+
+Puedes pasar este archivo completo al agente. Indica en el mismo mensaje qué quieres conseguir, qué proyecto puede consultar y qué acciones autorizas. Si solo tienes este archivo, usa la Parte 22 para empezar un proyecto y el Anexo C para revisar una web existente.
+
+En el repositorio también hay rutas cortas para [crear una demo](rutas/demo-rapida.md), [empezar un proyecto](rutas/proyecto-nuevo.md) y [revisar una web](rutas/revision-web.md).
 
 ---
 
@@ -35,12 +41,13 @@
 - [Parte 22 — Prompt Maestro para Empezar un Proyecto desde Cero](#parte-22--prompt-maestro-para-empezar-un-proyecto-desde-cero)
 - [Anexo A — Herramientas Sugeridas: Plugins y Skills para Claude Code y Codex](#anexo-a--herramientas-sugeridas-plugins-y-skills-para-claude-code-y-codex)
 - [Anexo B — Plantillas Legales Base (España/UE)](#anexo-b--plantillas-legales-base-españaue)
+- [Anexo C — Pruebas de aceptación y regresión](#anexo-c--pruebas-de-aceptación-y-regresión)
 
 ---
 
 ## Resumen Ejecutivo (Versión Corta)
 
-Para cuando no se pueda pasar el documento completo como contexto: esto es lo mínimo irrenunciable, condensado de las Partes 2, 9, 11 y 17.
+Cuando solo puedas pasar un contexto breve, usa estos criterios de diseño, seguridad y lanzamiento.
 
 **Nunca:**
 - Gradientes genéricos morado-azul, fondo blanco plano sin matices, colores arcoíris sin criterio.
@@ -57,8 +64,10 @@ Para cuando no se pueda pasar el documento completo como contexto: esto es lo m�
 - Datos de contacto y legales consistentes en todo el sitio.
 - Accesibilidad básica (contraste AA, navegación por teclado, alt text) y pruebas cross-browser antes de publicar.
 - Formularios y accesos protegidos frente a spam, inyecciones y fuerza bruta; datos de usuario tratados con el mínimo necesario.
+- Recorrer el flujo principal desde una sesión nueva y, cuando dependa del tacto o de funciones del dispositivo, probarlo en hardware real (Partes 13 y 16).
+- Tras desplegar, comprobar en el dominio final la versión esperada y el recorrido que afecta al usuario. Si se modifican datos persistentes, ensayar la migración y la recuperación antes de publicar (Parte 17).
 
-Para el detalle completo de cada punto: ver Parte 2 (anti-vibecoding), Parte 9 (accesibilidad), Parte 11 (seguridad) y Parte 17 (requisitos de producción).
+Consulta la Parte 16 para el checklist, la Parte 17 para verificar la publicación y el Anexo C para ejecutar las pruebas de aceptación.
 
 ---
 
@@ -69,6 +78,8 @@ Para el detalle completo de cada punto: ver Parte 2 (anti-vibecoding), Parte 9 (
 - Al empezar un proyecto nuevo, lo ideal es pasar el documento **completo** como contexto inicial, y luego ir dando instrucciones concretas del proyecto (rubro, público, tono de marca).
 - Este documento **no sustituye el brief del proyecto concreto** (nombre, sector, público objetivo, referencias). Es la capa de "estándares de calidad" que se aplica siempre, por encima de cualquier brief.
 - Iremos añadiendo, corrigiendo y afinando secciones con el tiempo. Cuando algo no funcione en la práctica, se ajusta aquí.
+- Para auditar una web existente, empieza por el Anexo C. Identifica los recorridos que sostienen el servicio, registra la evidencia y añade un caso de regresión por cada fallo que pueda repetirse.
+- Para una demo, limita la primera entrega a un recorrido que permita enseñar o comprobar la idea. Define qué se puede simular y cómo lo reconocerá quien pruebe la demo. Cuando decidas pasar a producción, revisa los requisitos de la Parte 17.
 
 ---
 
@@ -215,6 +226,12 @@ A partir de ahí se define el sistema de diseño (Parte 6), pero siempre derivad
 - Preparar borradores y revisar antes de publicar: hechos, fuentes, experiencia propia, voz de marca, derechos de uso, enlaces y metadatos. Asignar una persona responsable de la aprobación y de corregir o retirar contenido desactualizado.
 - Evitar artículos repetitivos, páginas que compiten por la misma intención y publicación masiva sin valor añadido. La automatización debe ayudar a mantener contenido útil, no convertir el número de artículos en el objetivo. Ver la [orientación de Google sobre contenido generado con IA](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content).
 - Separar borrador, aprobación y publicación; comprobar después la URL pública y su indexación según la Parte 12. Medir consultas, clics y conversiones durante un periodo definido (Parte 19): una gráfica de impresiones no demuestra por sí sola que una herramienta haya causado una mejora comercial.
+- En archivos, catálogos y otras páginas con una plantilla común, revisar varias páginas como visitante nuevo. Cada una debe aportar utilidad concreta, por ejemplo una explicación original, una comparación o contexto contrastado con fuentes. Si un proveedor rechaza el sitio por poco valor, registrar el motivo que da, mejorar páginas representativas y verificar su versión pública antes de volver a solicitar revisión.
+
+### Derechos y confidencialidad de lo que se publica
+
+- Registrar por recurso de terceros su origen, autor, licencia o permiso, crédito requerido y uso previsto. Revisar también el uso comercial, las modificaciones y el destino cuando correspondan. Al reemplazar el archivo o cambiar su uso, volver a comprobar los permisos y los créditos que ve el visitante. Conservar evidencia de la revisión junto al inventario.
+- Acordar qué proyectos, clientes y resultados pueden aparecer en un portfolio o caso de estudio. Revisar capturas, vistas previas al compartir, archivos descargables y datos de prueba. Si va a publicarse un repositorio, revisar también su historial. Proteger los borradores privados con control de acceso (Partes 11 y 12).
 
 ---
 
@@ -228,6 +245,8 @@ A partir de ahí se define el sistema de diseño (Parte 6), pero siempre derivad
 - Formularios: validación clara, mensajes de error específicos y útiles, no genéricos.
 - Recorrido de usuario sin fricciones ni callejones sin salida (todo enlace lleva a algo, todo botón hace algo).
 - **Componentes nativos y compatibilidad**: preferir capacidades de la plataforma cuando cubran la necesidad y simplifiquen el mantenimiento. Revisar soporte en los navegadores objetivo y prever una alternativa cuando falte; usar una API reciente no garantiza por sí solo accesibilidad. Comprobar teclado, foco, cierre y retorno al elemento que abrió un diálogo o desplegable. Referencias concretas en el Anexo A.
+- **Primera visita y vuelta al flujo**. Probar tutoriales y diálogos desde una sesión limpia, con una ventana baja y zoom. La acción principal debe verse o alcanzarse fácilmente con toque y teclado. Al cambiar de pantalla tras una carga o animación, mover el foco cuando el destino esté disponible y comprobar que el teclado continúa desde ahí. Si se conserva progreso o un borrador, verificar también la vuelta desde una sesión anterior.
+- **Paneles operativos**. Reservar los avisos destacados para situaciones que requieren una decisión. Definir desde cuándo urge cada aviso y representar los casos resueltos, compatibles o informativos con un estado propio. Comprobar que los contadores y filtros coinciden con la lista de acciones pendientes.
 
 ### Animaciones, demos y mascotas cuando aporten valor
 
@@ -249,6 +268,7 @@ A partir de ahí se define el sistema de diseño (Parte 6), pero siempre derivad
 - El sitio debe seguir siendo usable con zoom ampliado y con lector de pantalla en sus flujos principales.
 - **Respetar `prefers-reduced-motion`** (o el mecanismo equivalente): los usuarios sensibles al movimiento deben poder navegar sin animaciones agresivas ni parallax forzoso.
 - **Si el proyecto incluye modo oscuro**, debe cumplir los mismos estándares de contraste y mantener la identidad de marca — no es solo "invertir colores".
+- Revisar los estados que quedan fuera de una captura de portada, incluidos foco visible, elementos seleccionados, errores de validación, textos de ayuda y contenido de diálogos al abrirlos. En rutas con plantillas distintas, comprobar que el tema y el comportamiento del foco son coherentes.
 
 ### Obligación legal en la UE: Ley Europea de Accesibilidad (EAA)
 - Desde el **28 de junio de 2025** se aplica la Directiva (UE) 2019/882, transpuesta en España por la **Ley 11/2023**. Para ciertos servicios ya no es solo una buena práctica.
@@ -282,6 +302,7 @@ A partir de ahí se define el sistema de diseño (Parte 6), pero siempre derivad
 - Antes de publicar: medición de laboratorio en las páginas principales (home, páginas de conversión, la plantilla más pesada).
 - Después de publicar: datos de usuarios reales, donde el objetivo debe cumplirse en al menos el 75% de las visitas.
 - Son mínimos, no metas: un sitio que los cumple justo no está "optimizado", solo aprobado.
+- Medir también las vistas con datos representativos. Una demo con tres filas oculta problemas de listados largos, búsquedas, imágenes y respuestas paginadas. Repetir con caché fría y tras recargar, usando las mismas condiciones para comparar.
 
 ---
 
@@ -309,6 +330,7 @@ Principios generales de seguridad aplicables a cualquier proyecto, sea cual sea 
 - **Secretos fuera del repositorio y del navegador**: no publicar archivos de configuración con credenciales, claves privadas ni tokens en código, paquetes descargables o registros. Excluir un archivo del control de versiones no elimina exposiciones anteriores: revocar o rotar cualquier secreto filtrado. Distinguir claves públicas diseñadas para el cliente de credenciales privilegiadas; las públicas requieren las restricciones y permisos previstos por el proveedor.
 - **Entradas y consultas**: validar datos en el servidor, utilizar consultas parametrizadas y evitar concatenar entradas en instrucciones de base de datos. Para mostrar contenido, aplicar escape según el contexto y sanear el HTML permitido con una solución mantenida; no interpretar entradas arbitrarias como HTML ejecutable.
 - **Autenticación y autorización**: comprobar en el servidor tanto la identidad como el permiso sobre cada operación y recurso, incluidos paneles y APIs. Probar accesos sin sesión y con otra cuenta o rol; ocultar un botón no impide llamar a su endpoint.
+- **Altas, bajas y recuperación**. Definir qué permisos tiene una cuenta pendiente, activa, suspendida o revocada. Probar invitaciones y recuperación con cuentas de prueba, incluidos vencimiento, uso previo y revocación en una segunda sesión. Si el servicio depende de un administrador, comprobar que existe una vía de recuperación operativa.
 - **Contraseñas**: si se gestionan directamente, guardarlas con un hash adaptativo específico para contraseñas y sal única mediante una biblioteca mantenida; nunca en texto plano ni con cifrado reversible. Admitir contraseñas largas, bloquear las habituales o comprometidas y verificar la política en el servidor. Si se delega la autenticación, comprobar también la configuración del proveedor.
 - **Sesiones y tokens**: evitar identificadores de sesión y credenciales persistentes en almacenamiento del navegador accesible a scripts. Evaluar cookies seguras no accesibles desde scripts y la protección frente a peticiones entre sitios cuando la arquitectura lo permita; definir caducidad, revocación y cierre de sesión. No cambiar el almacenamiento sin revisar el flujo de autenticación completo.
 - **Permisos entre orígenes**: permitir solo los orígenes, métodos y cabeceras necesarios. Una API pública sin credenciales puede requerir una política abierta; los endpoints privados necesitan autorización independiente. La política del navegador entre orígenes no sustituye el control de acceso del servidor.
@@ -336,6 +358,7 @@ Fuentes técnicas y ejemplos en el Anexo A. Estos controles completan los princi
 - Verificar el sitio en la consola del buscador, enviar el sitemap e inspeccionar la portada y las páginas públicas prioritarias. Solicitar su rastreo cuando proceda y revisar después el estado; la solicitud no garantiza indexación ni posicionamiento.
 - Comprobar que las páginas destinadas a búsqueda no conserven bloqueos del entorno de pruebas: robots.txt, directivas de exclusión, autenticación accidental o una URL canónica incorrecta. Mantener protegidas las áreas privadas.
 - No usar robots.txt como sustituto de una directiva de exclusión del índice: si impide rastrear una página, el buscador puede no llegar a leer esa directiva.
+- En rediseños y migraciones, inventariar las páginas que ya reciben enlaces o visitas. Comprobar redirecciones a destinos equivalentes y revisar también marcadores, avisos antiguos, enlaces de campaña y accesos desde la app instalada. Verificar que las rutas retiradas devuelven un estado coherente y que sitemap y enlaces internos apuntan a los destinos vigentes.
 - Si existe una actividad local que cumple los requisitos del servicio, mantener la ficha del negocio coherente con la web: nombre, categoría, dirección o zona de servicio, contacto y horario. Una actividad exclusivamente online no debe crear una ficha local por defecto.
 - Separar los problemas de medición, indexación y demanda: «no veo visitas» no identifica por sí solo cuál falla. Aplicar también las comprobaciones de la Parte 19. Servicios y documentación de referencia en el Anexo A.
 
@@ -348,6 +371,7 @@ Fuentes técnicas y ejemplos en el Anexo A. Estos controles completan los princi
 - Elementos táctiles con tamaño adecuado en móvil (nada de precisión de ratón exigida en touch).
 - Verificar que ningún elemento se corte, solape o quede inaccesible en ningún tamaño intermedio, no solo en los extremos.
 - El "acabado" visual y la identidad de marca se mantienen igual de cuidados en móvil que en escritorio (no es una versión de segunda categoría).
+- Si el flujo depende de arrastrar, abrir el teclado, usar una PWA o volver de otra aplicación, probarlo en un móvil real de las plataformas objetivo. Comprobar orientación, desplazamiento, controles fijos cuando se abre el teclado y reanudación tras suspender el móvil. Dar una alternativa al arrastre, por ejemplo tocar un elemento y luego su destino. Registrar el dispositivo y qué se comprobó en emulación o en hardware real.
 
 ---
 
@@ -359,6 +383,7 @@ Un sitio no está "completo" profesionalmente si le falta alguno de estos elemen
 - **Páginas legales**: aviso legal, política de privacidad, cookies (si recoge datos) — al menos como estructura base a rellenar.
 - **Términos y condiciones de uso**, además del aviso legal y la política de privacidad, cuando el proyecto implica registro, compra o prestación de un servicio.
 - **Banner de cookies funcional**, no solo decorativo: debe permitir aceptar/rechazar de forma clara (no ocultar el rechazo detrás de varios clics), y bloquear cookies no esenciales hasta que haya consentimiento.
+- Si se incorporan analítica, publicidad u otros servicios sujetos a consentimiento, probar desde una sesión limpia los estados antes de elegir, después de aceptar, al rechazar y al retirar el consentimiento. Revisar solicitudes de red y almacenamiento, además del banner. Mantener la activación del servicio como un paso verificable tras completar su revisión y estas pruebas.
 - **Recordatorio de cumplimiento normativo según la región del proyecto** (ej: RGPD en la UE, u otras normativas locales de protección de datos): no es necesario resolver el detalle legal en el propio diseño, pero sí dejar la estructura preparada (textos legales, consentimiento, gestión de datos de formularios) para que un profesional legal pueda revisarlo sin partir de cero. Ver Anexo B para plantillas base de partida.
 - **Página o sección de contacto** clara y con múltiples vías si es posible.
 - **Botón de mensajería visible si forma parte del canal comercial elegido**: comprobar que abre el contacto correcto en móvil y escritorio, que tiene nombre accesible y que no tapa contenido, controles ni avisos. Publicarlo solo si el negocio puede atender ese canal; no es obligatorio para toda web. Ver el ejemplo de WhatsApp en el Anexo A.
@@ -440,6 +465,17 @@ Revisión completa con el **Checklist de Calidad (Parte 16)** y los **Requisitos
 - Conceder permisos mínimos, separar pruebas y producción y guardar credenciales fuera del código. Revisar qué datos se envían a cada servicio, cómo se revoca el acceso y qué ocurre cuando no responde.
 - Definir cuándo una automatización prepara un borrador y cuándo puede publicar, enviar comunicaciones o ejecutar acciones de negocio. Mantener aprobación humana donde se haya acordado y registrar el resultado; controlar reintentos para no duplicar publicaciones, mensajes o cobros.
 - Antes de adoptar un conjunto de servicios, calcular el coste total con volumen esperado: dominio, hosting, almacenamiento, tráfico, correo, uso de IA, comisiones e impuestos aplicables. Anotar límites de planes gratuitos, alertas de consumo, responsable de facturación y una vía de exportación de los datos; una cifra promocional no es un presupuesto validado.
+- **Fallos de proveedor**. Distinguir una caída temporal de una credencial caducada, un límite de la clave o falta de saldo. Informar al responsable de qué debe revisar, conservar el trabajo ya hecho y detener los reintentos ante un bloqueo que requiere intervención. Si el proveedor pudo completar la operación, consultar su estado antes de reenviarla.
+- **Importaciones en operación**. Cuando llegan registros de terceros, previsualizar los cambios antes de activar la escritura automática. Enviar los registros incompletos o desconocidos a revisión con su origen y motivo. Probar un alta, una actualización y una cancelación, además del reenvío del mismo registro. Si hay listados paginados, comprobar que el filtro y el total cubren todo el conjunto esperado.
+- **Trabajos en segundo plano**. Mostrar si el trabajo está en cola, en curso, bloqueado, completado o pendiente de revisión. Registrar avances que permitan recuperar una interrupción y diferenciar qué pasos pueden repetirse, cuáles ya tuvieron efecto y cuáles pueden facturarse. Probar el reinicio con un trabajo activo en un entorno aislado.
+- **Costes estimados y finales**. Indicar qué cubre la estimación y qué puede variar con reintentos, volumen o correcciones. Para operaciones de pago, reconciliar el consumo con los datos del proveedor, incluidos los resultados inciertos. Usar la palabra «límite» solo cuando el sistema realmente pueda impedir que se supere.
+- **Resultados generados con IA**. Revisar la entrega final en el formato que verá el usuario, con fuentes y datos contrastados cuando corresponda. Si se edita una ficha que describe un vídeo, documento u otro archivo, indicar qué versión representa el archivo publicado y qué cambios quedan por aplicar.
+
+### Guardados, red y datos existentes
+
+- En altas, pagos y otras acciones que crean registros, hacer que un segundo intento de la misma operación pueda recuperar el resultado del primero. Probar doble pulsación y pérdida de conexión después de guardar y antes de recibir respuesta. Mostrar si la acción sigue pendiente, se confirmó o necesita intervención.
+- Si se puede editar desde varias sesiones o dispositivos, comprobar dos cambios sobre el mismo registro. Detectar cambios ajenos al guardar, conservar el borrador y permitir revisar el conflicto antes de sobrescribir. Probar también el regreso tras caducar la sesión, con un mecanismo de recuperación que preserve el trabajo cuando sea viable.
+- Probar cambios de formato y de reglas de negocio con datos anteriores a la entrega. Definir qué debe conservarse, convertirse o recalcularse. Si cambian puntuaciones, importes o recurrencias, incluir ejemplos con el resultado esperado antes y después y verificar que repetir el proceso conserva el resultado.
 
 ---
 
@@ -454,9 +490,11 @@ La revisión cubre presentación, funcionamiento y captación comercial. En los 
 - [ ] ¿Todos los textos son específicos del proyecto, sin relleno genérico?
 - [ ] ¿Hay jerarquía clara de acciones (CTA primario vs secundario)?
 - [ ] ¿Se ve y funciona bien en móvil, tablet y escritorio?
+- [ ] ¿Se ha recorrido la primera visita desde una sesión limpia y probado en un dispositivo real lo que dependa del tacto, teclado en pantalla o instalación (Partes 8 y 13)?
 - [ ] ¿Cumple contraste y accesibilidad básica, y la Ley Europea de Accesibilidad si el proyecto está obligado (Parte 9)?
 - [ ] ¿Cumple los umbrales de rendimiento en móvil (LCP, INP y CLS, Parte 10)?
 - [ ] ¿Las imágenes están comprimidas, tienen dimensiones adecuadas y textos alternativos cuando aportan significado (Partes 9-10)?
+- [ ] ¿Se han revisado los permisos y créditos del material publicado, incluidas capturas y vistas previas (Parte 7)?
 - [ ] ¿Tiene todos los elementos de profesionalismo (Parte 14)?
 - [ ] ¿Los estados límite (vacío, error, carga) están diseñados, no improvisados?
 - [ ] ¿SEO básico cubierto en todas las páginas?
@@ -471,6 +509,7 @@ La revisión cubre presentación, funcionamiento y captación comercial. En los 
 - [ ] ¿La voz de marca es la misma en errores, confirmaciones y emails automáticos (Parte 18)?
 - [ ] ¿Los eventos de conversión se pueden medir desde el primer día (Parte 19)?
 - [ ] Si hay contenido o acciones automatizadas, ¿están definidos revisión, permisos, comprobación del resultado y control de duplicados (Partes 7 y 15)?
+- [ ] Si se guardan datos o se depende de terceros, ¿se han probado los fallos relevantes, los reintentos y los datos de versiones anteriores (Partes 15, 17 y 20)?
 - [ ] ¿Se han documentado ejecución, mantenimiento, costes e integraciones, con alertas y una persona responsable (Partes 15 y 17)?
 - [ ] Si es multidioma, ¿cada idioma está completo, revisado y bien enlazado entre versiones (Parte 21)?
 - [ ] ¿Cumple todos los requisitos obligatorios de producción (Parte 17)?
@@ -497,6 +536,15 @@ A diferencia del resto del documento (que en su mayoría implica decisiones de d
 - **Monitorización de disponibilidad activa**: aviso automático si el sitio deja de responder, para enterarse antes que los usuarios.
 - **Seguimiento de errores de producción**, cuando haya lógica de aplicación o integraciones: registrar fallos con contexto suficiente para investigarlos, asociarlos a la versión desplegada y avisar al responsable. Excluir contraseñas, tokens y datos personales innecesarios de los registros; comprobar que una alerta de prueba llega. La disponibilidad, los errores y las conversiones responden a preguntas diferentes.
 - **Certificado HTTPS con renovación automática** (o aviso con antelación antes de que caduque): un certificado caducado muestra al visitante una advertencia de seguridad a pantalla completa.
+
+### Comprobaciones al publicar cambios
+
+- **Versión y recorrido real**. Confirmar en el dominio final la revisión esperada de cada componente afectado, como web, API y procesos en segundo plano. Verificar una acción representativa y su efecto final, por ejemplo una confirmación recibida o un trabajo completado. Si un formulario está desactivado o el envío falla, quitar la acción o mostrar su estado real y ofrecer el canal disponible.
+- **Migración y recuperación**. Antes de cambiar el esquema o el formato, probar con datos representativos en un entorno aislado. Comprobar que la copia incluye datos, archivos y configuración necesarios, que puede descifrarse y que el servicio restaurado funciona. Evitar que el ensayo envíe mensajes, procese cobros o consuma servicios de pago. Si la versión anterior es incompatible con los datos migrados, definir de antemano cómo preservar las escrituras posteriores y desplegar una corrección compatible.
+- **Cambios programados y caché**. Si hay novedades que se activan por fecha, fijar la zona horaria del producto y probar el momento del relevo con una visita nueva y otra que ya tenga la web abierta. Comparar portada, datos y servicios afectados. Tras cambiar la infraestructura, comprobar la primera ejecución automática real y que un fallo genera un aviso. Verificar que la caché del navegador y del servidor entrega los recursos y datos vigentes.
+- **Evidencia de la entrega**. Anotar versión, entorno, comprobación y resultado. Distinguir si hubo simulación, revisión en navegador, uso de un dispositivo físico o comprobación de extremo a extremo en producción. Si falta una prueba relevante, dejar el recorrido pendiente y anotar qué hace falta para completarlo.
+- **Migración de contenido heredado**. Contar registros por tipo e idioma, comprobar enlaces y archivos de una muestra representativa y registrar campos y recursos que quedaron fuera. Validar el acceso de la biblioteca, las búsquedas y los adjuntos tras la migración. Revisar qué incluyó la compilación antes de publicar contenido heredado o material privado.
+- **Alertas operativas**. Elegir señales que demuestren que el servicio sigue funcionando, como antigüedad de la última copia, retraso de un trabajo o fecha del contenido publicado. Documentar quién recibe cada aviso, qué debe comprobar y cómo recuperar el servicio. Fijar retención y rotación de registros y revisar que las alertas conservan el contexto necesario.
 
 ---
 
@@ -533,7 +581,7 @@ Sin definir qué se mide, es imposible saber si el sitio cumple su objetivo (Par
 
 ## PARTE 20 — E-commerce: Consideraciones Específicas
 
-Esta parte solo aplica cuando el proyecto incluye venta online. El resto del documento se sigue aplicando igual; esto son añadidos específicos del caso.
+Aplica estos controles cuando el sitio venda online o derive a una plataforma externa de compra o reserva.
 
 - **Fichas de producto completas**: imágenes suficientes, descripción real (no solo specs), disponibilidad clara, precio y gastos visibles sin sorpresas al final.
 - **Proceso de checkout lo más corto posible**, con el progreso visible (pasos claros) y sin pedir información innecesaria.
@@ -542,6 +590,8 @@ Esta parte solo aplica cuando el proyecto incluye venta online. El resto del doc
 - **Métodos de pago con sellos de confianza reconocibles**, e indicación clara de que el pago es seguro.
 - **Búsqueda y filtrado usable** si el catálogo tiene más de un puñado de productos.
 - **Gestión de stock/disponibilidad honesta**: nunca permitir comprar algo que no se puede servir.
+- **Reservas y catálogos externos**. Definir qué sistema manda para precios, horarios y disponibilidad y quién revisa discrepancias. Verificar los enlaces e identificadores públicos después de publicar cada ficha, ya que el proveedor puede cambiar el identificador de un borrador. Comparar desde la web el producto, variante, fecha, idioma y precio que realmente aparecen en la reserva.
+- **Prueba completa de compra o reserva**. Recorrer desde la ficha hasta el resultado del pago, el regreso a la web, el registro en el panel y el correo recibido. Comprobar también rechazo o cancelación, y que volver a cargar la confirmación no crea otra compra. Usar el entorno de pruebas del proveedor cuando exista y coordinar una transacción real si es necesaria para verificar producción.
 - **Accesibilidad como obligación legal**: en la UE, la venta online a consumidores entra en el ámbito de la Ley Europea de Accesibilidad salvo exención de microempresa (ver Parte 9). Todo el recorrido de compra (búsqueda, ficha, carrito, checkout y pago) debe poder completarse con teclado y lector de pantalla.
 - Todo lo anterior se suma —no sustituye— a los requisitos de producción de la Parte 17 (HTTPS, formularios probados, etc.), que en e-commerce son aún más críticos por implicar pagos y datos personales.
 
@@ -669,6 +719,13 @@ Con esta información, sigue este proceso (Parte 15 del documento):
    (Parte 17).
 9. Antes de dar cualquier cosa por terminada, repasa el checklist final de
    calidad (Parte 16).
+10. Si la entrega incluye publicación, comprueba la revisión y el flujo
+    principal en el dominio final. Indica qué pruebas se han hecho en cada
+    entorno y cuáles siguen pendientes. Si cambias datos persistentes,
+    ensaya primero la migración y la recuperación (Partes 15 y 17).
+11. Selecciona los casos aplicables del Anexo C y completa su registro con
+    los resultados reales. Para cada fallo corregido, vuelve a ejecutar el
+    escenario original y el recorrido habitual.
 
 Recuerda en todo momento: nada de gradientes genéricos, iconos de librería
 sin criterio, tarjetas idénticas, bento grids porque sí, copy de relleno,
@@ -696,6 +753,9 @@ Contexto del proyecto:
 Si falta información relevante para tomar una buena decisión, pregúntame
 antes de asumir algo genérico. Empieza proponiendo la identidad y el
 concepto visual antes de diseñar ninguna pantalla.
+
+Antes de cerrar la entrega, usa el Anexo C para verificar el recorrido
+principal y las funciones aplicables al proyecto. Conserva los resultados.
 ```
 
 ---
@@ -1006,7 +1066,101 @@ protección de consumidores y usuarios.
 
 ---
 
+## Anexo C — Pruebas de aceptación y regresión
+
+### Cómo preparar la revisión
+
+1. Identifica el recorrido principal y qué acción demuestra que se completó. En una web comercial puede ser recibir una consulta. En un panel puede ser guardar un cambio y verlo actualizado desde otro dispositivo.
+2. Usa la primera tabla en todos los sitios que van a publicarse. Añade los casos aplicables de las otras tablas según el alcance. Para un cambio en una web existente, repite el recorrido afectado, el caso del fallo original y los controles de publicación que correspondan.
+3. Usa datos ficticios para simular fallos, concurrencia, cobros y restauraciones. En el dominio final comprueba la revisión publicada y realiza los recorridos que puedan verificarse de forma controlada. Para una acción externa con efecto real, coordina previamente la prueba.
+4. Anota el resultado de cada caso. Deja como **pendiente** lo que solo se haya simulado cuando el caso requiera hardware o un proveedor real. Usa **no aplica** cuando la función esté fuera del alcance y explica el motivo.
+5. Si un fallo impide el recorrido principal, expone datos, pierde registros, duplica cobros o deja el servicio sin recuperación tras una migración, corrígelo antes de abrir o ampliar el uso. Para el resto, anota impacto, responsable y siguiente revisión.
+
+### Cualquier web pública
+
+| Caso | Cómo comprobarlo | Resultado esperado |
+|---|---|---|
+| Primera visita | Abrir en una sesión limpia, empezar desde la portada y desde una página interior que podría recibir tráfico. Recorrer la acción principal sin conocer la web. | Se entiende la oferta y se llega a la acción principal desde ambos puntos. |
+| Interfaz en pantallas distintas | Probar una pantalla estrecha y baja, una intermedia y una ancha. Revisar textos largos, cabecera fija, pie y diálogos. Repetir con zoom. | El contenido sigue siendo legible y los controles permanecen alcanzables. |
+| Teclado, foco y lectura | Completar el recorrido con teclado. Abrir y cerrar diálogos, provocar un error de campo y navegar a una vista que tarda en cargar. Revisar el anuncio del cambio con un lector de pantalla cuando corresponda. | El orden de foco acompaña al recorrido, es visible, vuelve a un punto útil y se anuncian los estados esenciales. |
+| Tema y contraste | Abrir portada, página interior y error. Si hay temas, cambiar de uno a otro y recargar. Revisar texto, foco, iconos y controles activos en ambos. | Se conserva la preferencia y cada estado mantiene su significado y se distingue visualmente. |
+| Contacto | Enviar una consulta de prueba desde el formulario publicado. Probar también el estado de error y los canales anunciados. | El mensaje llega al destino, se muestra la confirmación correspondiente y un fallo ofrece una forma de continuar. |
+| Imágenes, fuentes y carga | Medir portada, acción principal y plantilla más pesada en condiciones de móvil. Repetir con caché fría y verificar qué carga primero. | Se cumplen los objetivos de la Parte 10 en las condiciones registradas o quedan identificadas las vistas pendientes de corregir. |
+| Páginas públicas y enlaces antiguos | Comprobar HTTP y HTTPS, una ruta real, una inexistente, metadatos de una página interior y una URL antigua cuando exista. Revisar el rastreo y las páginas prioritarias según la Parte 12. | El dominio y las rutas finales son correctos, los cambios conservan los accesos válidos y cada página tiene la directiva de indexación esperada. |
+| Medición y consentimiento | Identificar una visita y una conversión de prueba. Si procede, repetir en una sesión limpia antes de elegir, después de aceptar, al rechazar y al retirar permisos. | El evento válido llega una vez y las solicitudes y el almacenamiento siguen la elección del usuario. |
+| Publicación de contenido | Abrir páginas representativas, enlaces de fuentes, créditos, recursos compartidos y previsualizaciones. Comparar con el inventario aprobado. | La información esencial está completa, los recursos corresponden al contenido y el material público coincide con lo autorizado. |
+
+### Experiencia de aplicación y datos guardados
+
+| Caso | Cómo comprobarlo | Resultado esperado |
+|---|---|---|
+| Gestos, instalación y suspensión | En un móvil objetivo, completar el gesto principal y su alternativa. Si la web es instalable, abrirla desde Inicio, bloquear el móvil y retomar. | Se puede completar el flujo con tacto y se conserva el estado previsto al volver. |
+| Diálogo de primera visita | Abrir un tutorial largo en una pantalla baja. Repetir con movimiento reducido y volver a abrirlo después de cerrarlo. | Se ve el inicio del contenido, la acción final es alcanzable y el foco llega a la pantalla siguiente. |
+| Roles y sesiones | Recorrer las vistas autorizadas con una cuenta de cada rol y un registro ficticio de otro grupo. Probar suspensión, cierre de sesión y reapertura de una pestaña antigua. | Cada cuenta ve y puede modificar solo lo que le corresponde. Se retiran acceso y datos de pantalla en las sesiones afectadas. |
+| Alta y recuperación de acceso | Probar invitación vigente, usada y caducada. Completar la recuperación con una cuenta de prueba y volver a abrir otra sesión anterior. | Los estados se explican con un siguiente paso y el cambio de acceso tiene el efecto previsto sobre las otras sesiones. |
+| Guardado con respuesta perdida | En pruebas, interrumpir la respuesta tras confirmar el guardado. Volver a conectar y repetir el mismo intento. | Existe un solo registro y la interfaz recupera su estado confirmado. |
+| Cambios concurrentes | Abrir dos sesiones. Editar el mismo registro desde ambas y repetir con dos registros distintos. | El conflicto se detecta, el trabajo propio puede recuperarse y los cambios independientes se conservan. |
+| Cliente antiguo | Dejar abierta una versión anterior, actualizar el servidor de pruebas e intentar editar un registro con datos de la versión nueva. | Los datos se conservan. Cuando hace falta actualizar la página, el usuario recibe una indicación clara. |
+| Fechas y recurrencias | Probar medianoche en la zona del producto, fin de mes, febrero, cambios de hora y una tarea completada con retraso, según los casos que admita el producto. | La serie conserva su referencia, se genera la ocurrencia prevista y las vistas coinciden en la fecha efectiva. |
+| Cálculos y datos históricos | Preparar ejemplos con resultado conocido. Incluir desempates, cuotas parciales, devoluciones o pagos fuera del mes previsto según la función. Cambiar una regla y repetir el cálculo. | El desglose explica el total y los datos anteriores siguen la política de conservación o recálculo acordada. |
+| Paginación y búsqueda | Crear más registros que el tamaño de página, con algunos que compartan fecha o título. Aplicar un filtro, avanzar y volver. | El total es coherente y cada registro aparece una vez en su orden esperado. |
+| Bandeja de avisos | Cargar muchos registros futuros, algunos urgentes y otros resueltos. Comparar contador, filtros y elementos visibles. | Los avisos destacados corresponden a problemas vigentes y cada uno lleva a una acción pertinente. |
+| Aviso en segundo plano | Con la app cerrada en el dispositivo destinatario, generar un aviso de prueba. Abrirlo, comprobar el destino y repetir con permisos retirados o descanso activo según el producto. | Llega cuando corresponde, abre el elemento correcto y los reintentos respetan las preferencias y los dispositivos ya atendidos. |
+
+### Ventas, reservas, integraciones y contenido generado
+
+| Caso | Cómo comprobarlo | Resultado esperado |
+|---|---|---|
+| Catálogo y enlaces externos | Comparar en la ficha publicada y en el proveedor una variante, un precio, un idioma y dos fechas, incluida una cerrada. Repetir al promover una ficha de borrador a pública. | El enlace usa el identificador público y lo que se ofrece coincide con la opción reservable. |
+| Pago o reserva completa | Usar el entorno de pruebas para completar un pago, rechazarlo y cancelarlo. Revisar la confirmación, el panel, el correo y la recarga de la página de resultado. | Hay un único registro por operación, el importe coincide y el canal de confirmación refleja el estado final. |
+| Entrada de datos de terceros | Previsualizar registros nuevos, cambios y cancelaciones en un lote con duplicados y un producto desconocido. Volver a importar el mismo lote. | Cada registro válido actualiza su destino una sola vez. Las excepciones quedan visibles y pueden resolverse. |
+| Estado del proveedor | Usar un entorno controlado para comprobar proveedor disponible, caída temporal y bloqueo por credenciales o cuota. Si la respuesta se pierde, consultar el efecto antes de repetir. | El estado indica qué puede reintentarse y qué necesita intervención. El trabajo previo se conserva y no se duplica una acción aceptada. |
+| Trabajo largo | En pruebas, detener el proceso durante un trabajo y volver a arrancarlo. Revisar cola, resultado, archivos parciales y registros de consumo. | El trabajo se recupera o queda en un estado que se puede resolver. Los pasos con efecto externo se concilian antes de volver a ejecutarlos. |
+| Revisión de contenido generado | Generar una pieza representativa con material autorizado. Revisar el archivo final completo y contrastar hechos, locución, subtítulos o imágenes según el formato. Editar una parte y volver a revisar la salida. | La entrega coincide con la revisión aprobada. Los cambios de ficha, los archivos y los costes de corrección se pueden distinguir. |
+| Publicidad o publicación en terceros | Comprobar el estado de aprobación, la cuenta que publicaría, permisos y condiciones de consentimiento o revisión. Usar un entorno de prueba cuando exista. | El servicio se activa en el momento acordado y el estado indica con precisión si está configurado, verificado o activo. |
+
+### Cambios de infraestructura, migraciones y operación
+
+| Caso | Cómo comprobarlo | Resultado esperado |
+|---|---|---|
+| Versión activa | Comparar la revisión esperada con la que sirve el dominio final y con los servicios afectados. Ejecutar una acción que atraviese esos servicios. | Web, API y procesos dependientes son compatibles y la acción deja el efecto esperado. |
+| Publicación programada | Comparar antes y después del primer relevo automático real en la zona horaria del producto. Abrir una página nueva y mantener abierta otra desde antes del cambio. | La portada y sus datos muestran la edición vigente. El usuario con un flujo en marcha recibe el comportamiento acordado. |
+| Migración de contenido | Comparar recuentos por tipo e idioma, muestrear enlaces antiguos, buscar texto importado y abrir adjuntos bajo el rol adecuado. Inspeccionar qué archivos contiene el paquete. | El material recuperado queda accesible con los permisos previstos y las ausencias están documentadas. |
+| Migración de datos y reversión | Partir de una copia de la versión anterior en un entorno aislado. Ejecutar la migración, probar las escrituras y ensayar la recuperación ante un fallo. | Los datos se conservan. La reversión usa una versión compatible o existe una vía de corrección que protege las escrituras nuevas. |
+| Restauración completa | Descargar una copia externa, verificar que se puede leer y restaurar el servicio aislado. Comprobar datos, archivos, acceso y configuración sin activar integraciones externas. | Se puede usar el recorrido principal restaurado y se conocen la antigüedad de los datos y el tiempo empleado. |
+| Fallo operativo y aviso | Simular en pruebas una copia fallida, un proceso detenido o una publicación que no llega a la hora esperada. Revisar la alerta y seguir el procedimiento de recuperación. | El aviso llega a la persona responsable, identifica el componente y permite investigar con registros que preservan la privacidad. |
+
+### Registro que se copia a cada proyecto
+
+| Fecha, entorno y revisión | Caso y datos de prueba | Navegador, dispositivo o proveedor | Resultado y evidencia | Responsable y siguiente paso |
+|---|---|---|---|---|
+| AAAA-MM-DD · pruebas/producción · revisión | Pasos ejecutados | Indicar emulación, equipo real o servicio simulado | Pasa / falla / pendiente / no aplica · captura o registro permitido | Persona, acción y fecha |
+
+Para repetir un hallazgo, conserva las precondiciones, los pasos, el resultado esperado y el observado. Registra el alcance de la evidencia. Una prueba de API puede demostrar que se guardó un pedido. La recepción del correo y la vuelta a la web se comprueban en sus propios casos.
+
+### Experiencias que dieron lugar a los casos
+
+| Tipo de proyecto | Material revisado | Lección incorporada |
+|---|---|---|
+| Juego web con ediciones diarias | Auditorías de diseño y teclado, documentación del relevo y seguimiento editorial | Primera partida con el botón fuera de la vista, foco tras carga tardía, contraste en estados del juego y verificación del cambio diario. |
+| Web de experiencias turísticas | Pendientes de publicación, revisión de imágenes y documentación de reservas | Comprobar el identificador publicado, probar todo el flujo externo, atribuir imágenes y validar lo que se anuncia en la web. |
+| Panel de reservas | Auditoría del panel, operación y guion de aceptación | Configurar avisos que indiquen acciones reales, probar por rol y dispositivo y conservar importaciones no reconocidas para revisión. |
+| Portfolio profesional | Pendientes de auditoría y operación compartida | Formularios con estado real, revisión de datos antes de publicar, recarga de recursos, alertas y recuperación tras cambios de infraestructura. |
+| Aplicación de producción audiovisual | Auditoría del flujo, manejo de cuota y documentación de derechos | Conciliar coste previsto y cobrado, verificar proveedores ya configurados y comprobar que el archivo refleja la última edición. Probar reanudación y permisos de publicación. |
+| Aplicación de tareas compartidas | Guardados, edición concurrente, repeticiones, avisos y ensayo de recuperación | Conservar el trabajo al perder conexión, evitar guardados dobles, probar fechas límite y comprobar notificaciones y restauración. |
+| Panel de gastos | Especificación de cálculos y seguimiento de pruebas | Casos numéricos con datos de versiones anteriores, conflictos entre sesiones y límites de la reversión de esquema. |
+| Biblioteca de una comunidad | Inventario de contenido y documentación de reconstrucción | Conciliar archivos y textos importados, comprobar búsqueda y permisos, y registrar material que no se pudo recuperar. |
+| Prototipo de un catálogo | Alcance del prototipo y revisión de la navegación | Verificar los canales de contacto antes de mostrarlos y volver a probar el formulario al configurar el servicio real. |
+
+---
+
 ## Historial de cambios
+
+- **1.8** (2026-12-03). Reorganizado el repositorio con rutas para demos, proyectos nuevos y revisiones. Añadidas listas temáticas, plantillas y una portada. La guía completa conserva su ruta y puede compartirse como documento de contexto bajo CC BY 4.0.
+
+- **1.7** (2026-12-03). Añadido el Anexo C con casos ejecutables y registro de evidencia para webs públicas, aplicaciones con datos, integraciones y operación. Ampliadas las pautas sobre migraciones de contenido, permisos y sesiones, accesos antiguos, avisos, costes, trabajos en segundo plano y revisión de entregas generadas. Actualizados los dos prompts de la Parte 22.
+
+- **1.6** (2026-12-03). Incorporadas lecciones de proyectos web recientes. Ampliadas las pruebas de lanzamiento, primera visita en móvil, compras, guardados, derechos de publicación, integraciones y recuperación de datos. Actualizados el resumen, el checklist y el prompt maestro.
 
 - **1.5** (2026-11-19): incorporadas las aportaciones pertinentes del lote de doce vídeos: contenido SEO con revisión editorial (Parte 7), capacidades nativas y compatibilidad (Parte 8), controles de seguridad del código generado (Parte 11), organización del proyecto, revisión de prompts, integraciones, automatización y costes (Parte 15), checklist ampliado (Parte 16) y seguimiento de errores (Parte 17). Anexo A ampliado con trazabilidad del lote y fuentes primarias; herramientas, comandos, precios y resultados no verificados diferenciados de los criterios aplicables. Sin cambios en la numeración de partes.
 - **1.4** (2026-11-14): revisadas las listas aportadas de veinte comprobaciones de lanzamiento y diez medidas de seguridad, sin duplicar los requisitos ya cubiertos. Añadidas compresión explícita de imágenes, mensajería comercial opcional, redirección a HTTPS, filtrado de ataques, 2FA, escaneos y alertas, componentes fiables, copias automáticas externas y restauración probada. Ampliado el checklist final y añadidos ejemplos de WhatsApp, reCAPTCHA y mantenimiento de WordPress en el Anexo A; matizado el alcance de cambiar la URL de administración y de los requisitos dependientes del proyecto.
